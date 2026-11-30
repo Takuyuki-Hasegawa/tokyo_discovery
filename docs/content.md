@@ -27,7 +27,7 @@
 | visit_tips | 訪れるときのヒント |
 | claims | 本文の要になる主張。`text`・`type`・`sources` |
 | sources | 出典。`id`・`title`・`publisher`・`author`・`published`・`url`・`accessed`（確認日） |
-| images | 画像。`src`・`alt`・`credit`・`license`・`source_url` |
+| scenes | 場面（写真＋短い文）。下の「場面」を参照 |
 | related | 関連するストーリーの id |
 | status | `draft`（出さない）／`review`（「確認中」付きで出す）／`published` |
 | author, created, updated | 作成者・作成日・更新日 |
@@ -51,3 +51,19 @@
 ## 書き出し
 
 ビルドすると、出ているストーリーと場所をまとめた `all.json` ができます。
+
+## 場面 `scenes`
+
+1つの発見を、写真と短い文の組み合わせで見せます。上から順に表示します。
+
+| kind | 内容 |
+|---|---|
+| aerial | 国土地理院の空中写真。`layer`（`1945`／`1960s`／`1970s`／`now`）、`place`、`zoom`（14〜17）、`caption` |
+| compare | 昔と今の空中写真をつまみで見比べる。`before`・`after`・`place`・`zoom`・`caption` |
+| photo | 写真。`src`・`alt`・`credit`・`license`・`source_url`・`year`・`caption` |
+| ai | AI による想像図。`src`・`alt`・`year`・`caption`・`model`・`prompt`・`based_on`（もとにした出典の id、1つ以上） |
+| timeline | 年表。`items`（`year`・`text`）、`caption` |
+
+AI による想像図には、画面に「AI による想像図」と「実際の記録ではありません」を必ず出します。何をもとに描いたかも出します。
+
+空中写真の説明文には、写真から見て取れることだけを書いてください。

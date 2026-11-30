@@ -1,0 +1,68 @@
+---
+// 1枚の空中写真。地点を中心に切り出して、写真のように見せる。
+import { AERIAL_LAYERS, tilesAround, type AerialLayer } from '../lib/aerial';
+
+interface Props {
+  lat: number;
+  lng: number;
+  layer: AerialLayer;
+  zoom?: number;
+  approximate?: boolean;
+  label?: boolean;
+}
+const { lat, lng, layer, zoom = 17, approximate = false, label = true } = Astro.props;
+const tiles = tilesAround(lat, lng, zoom, layer);
+const info = AERIAL_LAYERS[layer];
+---
+
+<div class="aerial">
+  <div class="tiles">
+    {tiles.map((t) => (
+      <img src={t.src} alt="" loading="lazy" decoding="async" style={`left:${t.left}px;top:${t.top}px`} />
+    ))}
+  </div>
+  <span class={approximate ? 'marker approx' : 'marker'}></span>
+  {label && <span class="year">{info.label}</span>}
+</div>
+
+<style>
+  .aerial {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #ddd;
+  }
+  .tiles { position: absolute; left: 50%; top: 50%; }
+  .tiles img { position: absolute; width: 256px; height: 256px; max-width: none; }
+  .marker {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 16px;
+    height: 16px;
+    margin: -8px 0 0 -8px;
+    border-radius: 50%;
+    background: #e0662a;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, .3);
+  }
+  .marker.approx {
+    width: 90px;
+    height: 90px;
+    margin: -45px 0 0 -45px;
+    background: rgba(224, 102, 42, .18);
+    border: 2px dashed #fff;
+  }
+  .year {
+    position: absolute;
+    left: .6rem;
+    top: .6rem;
+    font-size: .8rem;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(0, 0, 0, .55);
+    padding: .1rem .55rem;
+    border-radius: 999px;
+  }
+</style>

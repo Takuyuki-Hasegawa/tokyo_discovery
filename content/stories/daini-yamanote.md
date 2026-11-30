@@ -7,6 +7,25 @@ era:
   from: 1925
   to: 1933
 places: [meidaimae-footbridge]
+scenes:
+  - kind: compare
+    before: '1945'
+    after: now
+    place: meidaimae-footbridge
+    caption: 戦後すぐと今。円のあたりで、井の頭線の上を人道橋が渡っています。
+  - kind: timeline
+    caption: 「第二の山手線」は、計画だけで終わりました。
+    items:
+      - year: 1920年代半ば
+        text: 山手線の外側を回る「東京山手急行線」の計画が動き出す
+      - year: 1933年
+        text: 同じ会社の井の頭線（渋谷〜井之頭公園）が開業
+      - year: 昭和初期
+        text: 不況と戦争で、環状線の計画は立ち消えに
+  - kind: aerial
+    layer: '1960s'
+    place: meidaimae-footbridge
+    caption: 1960年代。円のあたりを、井の頭線の切り通しが南北に通っています。
 visit_tips:
   - 井の頭線の上を渡る人道橋から、線路を見下ろしてみてください。片側だけ、レールのない広い空間があります。
   - 橋の脇には、大人の背丈ほどの太い鉄管が通っています。かつて玉川上水の水が流れていた管です。

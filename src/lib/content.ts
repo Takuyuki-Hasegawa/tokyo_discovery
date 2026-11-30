@@ -13,6 +13,11 @@ async function checkReferences(stories: Story[]) {
     for (const p of s.data.places) {
       if (!placeIds.has(p.id)) errors.push(`${s.id}: 場所 "${p.id}" が content/places にありません`);
     }
+    for (const sc of s.data.scenes) {
+      if ((sc.kind === 'aerial' || sc.kind === 'compare') && !placeIds.has(sc.place.id)) {
+        errors.push(`${s.id}: 場面の場所 "${sc.place.id}" が content/places にありません`);
+      }
+    }
     for (const r of s.data.related) {
       if (!storyIds.has(r.id)) errors.push(`${s.id}: 関連ストーリー "${r.id}" が content/stories にありません`);
     }

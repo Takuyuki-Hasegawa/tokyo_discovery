@@ -7,6 +7,28 @@ era:
   from: 1913
   to: 1935
 places: [meidaimae-station]
+scenes:
+  - kind: compare
+    before: '1945'
+    after: now
+    place: meidaimae-station
+    caption: つまみを左右に動かして、戦後すぐと今の明大前駅のまわりを見比べてみてください。
+  - kind: timeline
+    caption: 駅の名前は、まわりにあるものに合わせて2回変わりました。
+    items:
+      - year: 1913年
+        text: 「火薬庫前」駅として開業
+      - year: 1917年
+        text: 「松原」駅に改称
+      - year: 1933年
+        text: 井の頭線（帝都電鉄）の駅ができる
+      - year: 1935年
+        text: ふたつの駅をまとめて「明大前」に
+  - kind: aerial
+    layer: '1945'
+    place: meiji-izumi-campus
+    zoom: 16
+    caption: 「火薬庫」があったのは、駅の北。いまの明治大学のあたりです。
 visit_tips:
   - 駅から北へ歩くと、甲州街道の向こうに明治大学の和泉キャンパスがあります。そこがかつての火薬庫の跡地です。
   - 京王線の接近メロディには明治大学の校歌が使われています。ホームで耳をすませてみてください。

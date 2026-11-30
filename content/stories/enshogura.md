@@ -7,6 +7,29 @@ era:
   from: 1751
   to: 1953
 places: [meiji-izumi-campus, wadabori-byosho]
+scenes:
+  - kind: aerial
+    layer: now
+    place: meiji-izumi-campus
+    zoom: 16
+    caption: いまは明治大学のキャンパスと、大きな墓地。
+  - kind: compare
+    before: '1945'
+    after: now
+    place: meiji-izumi-campus
+    zoom: 16
+    caption: 戦後すぐと今。墓地の形は、ほとんど変わっていません。
+  - kind: timeline
+    caption: 弾薬庫から、墓地と大学へ。
+    items:
+      - year: 1750年代
+        text: 江戸幕府が弾薬をしまう「塩硝蔵」を置く
+      - year: 明治
+        text: 陸軍の火薬庫になる
+      - year: 大正の末
+        text: 火薬庫が廃止される
+      - year: 1930年
+        text: 築地本願寺が土地を得て「和田堀廟所」に
 visit_tips:
   - 杉並区の案内板「塩硝蔵地跡」が永福1丁目2番にあります。
   - 和田堀廟所には、樋口一葉、九条武子、古賀政男などのお墓があります。お参りのマナーを守って訪ねてください。

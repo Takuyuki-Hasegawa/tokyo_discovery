@@ -1,0 +1,96 @@
+---
+// 昔と今の空中写真を重ね、つまみを動かして見比べる
+import Aerial from './Aerial.astro';
+import { AERIAL_LAYERS, type AerialLayer } from '../lib/aerial';
+
+interface Props {
+  lat: number;
+  lng: number;
+  before: AerialLayer;
+  after: AerialLayer;
+  zoom?: number;
+  approximate?: boolean;
+}
+const { lat, lng, before, after, zoom = 17, approximate = false } = Astro.props;
+---
+
+<before-after class="compare">
+  <div class="layer after"><Aerial {lat} {lng} layer={after} {zoom} {approximate} label={false} /></div>
+  <div class="layer before"><Aerial {lat} {lng} layer={before} {zoom} {approximate} label={false} /></div>
+  <span class="tag left">{AERIAL_LAYERS[before].label}</span>
+  <span class="tag right">{AERIAL_LAYERS[after].label}</span>
+  <span class="handle" aria-hidden="true"></span>
+  <input type="range" min="0" max="100" value="50" aria-label="昔と今を見比べる" />
+</before-after>
+
+<script>
+  class BeforeAfter extends HTMLElement {
+    connectedCallback() {
+      const input = this.querySelector('input')!;
+      const set = () => this.style.setProperty('--pos', `${input.value}%`);
+      input.addEventListener('input', set);
+      set();
+    }
+  }
+  customElements.define('before-after', BeforeAfter);
+</script>
+
+<style>
+  .compare {
+    --pos: 50%;
+    display: block;
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    touch-action: pan-y;
+  }
+  .layer { position: absolute; inset: 0; }
+  .before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 3px;
+    margin-left: -1.5px;
+    background: #fff;
+    box-shadow: 0 0 4px rgba(0, 0, 0, .5);
+    pointer-events: none;
+  }
+  .handle::after {
+    content: '◀ ▶';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: .7rem;
+    color: #333;
+    background: #fff;
+    border-radius: 999px;
+    padding: .35rem .5rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .4);
+    white-space: nowrap;
+  }
+  .tag {
+    position: absolute;
+    top: .6rem;
+    font-size: .8rem;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(0, 0, 0, .55);
+    padding: .1rem .55rem;
+    border-radius: 999px;
+    pointer-events: none;
+  }
+  .tag.left { left: .6rem; }
+  .tag.right { right: .6rem; }
+  input[type='range'] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+</style>

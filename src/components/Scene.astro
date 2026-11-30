@@ -1,0 +1,152 @@
+---
+import Aerial from './Aerial.astro';
+import Compare from './Compare.astro';
+import type { Place, Story } from '../lib/content';
+import { AERIAL_LAYERS } from '../lib/aerial';
+import { url } from '../lib/url';
+
+type SceneData = Story['data']['scenes'][number];
+interface Props {
+  scene: SceneData;
+  places: Map<string, Place>;
+  sources: Story['data']['sources'];
+}
+const { scene, places, sources } = Astro.props;
+const place = 'place' in scene ? places.get(scene.place.id)! : undefined;
+const approx = place?.data.precision === 'approximate';
+const sourceTitle = (id: string) => sources.find((s) => s.id === id)?.title ?? id;
+---
+
+<figure class={`scene scene-${scene.kind}`}>
+  {scene.kind === 'aerial' && place && (
+    <Aerial lat={place.data.lat} lng={place.data.lng} layer={scene.layer} zoom={scene.zoom} approximate={approx} />
+  )}
+
+  {scene.kind === 'compare' && place && (
+    <Compare
+      lat={place.data.lat}
+      lng={place.data.lng}
+      before={scene.before}
+      after={scene.after}
+      zoom={scene.zoom}
+      approximate={approx}
+    />
+  )}
+
+  {scene.kind === 'photo' && (
+    <div class="frame">
+      <img src={url(scene.src)} alt={scene.alt} loading="lazy" />
+      {scene.year && <span class="year">{scene.year}</span>}
+    </div>
+  )}
+
+  {scene.kind === 'ai' && (
+    <div class="frame ai">
+      <img src={url(scene.src)} alt={scene.alt} loading="lazy" />
+      <span class="year">{scene.year}</span>
+      <span class="ai-label">AI による想像図</span>
+    </div>
+  )}
+
+  {scene.kind === 'timeline' && (
+    <ol class="timeline">
+      {scene.items.map((it) => (
+        <li><span class="t-year">{it.year}</span><span class="t-text">{it.text}</span></li>
+      ))}
+    </ol>
+  )}
+
+  {scene.caption && <figcaption>{scene.caption}</figcaption>}
+
+  {scene.kind === 'ai' && (
+    <p class="ai-note">
+      実際の記録ではありません。「{scene.based_on.map(sourceTitle).join('」「')}」をもとに AI（{scene.model}）で描いた想像図です。
+    </p>
+  )}
+  {scene.kind === 'photo' && (
+    <p class="credit">
+      写真：{scene.source_url ? <a href={scene.source_url} rel="noopener" target="_blank">{scene.credit}</a> : scene.credit}（{scene.license}）
+    </p>
+  )}
+  {(scene.kind === 'aerial' || scene.kind === 'compare') && (
+    <p class="credit">
+      空中写真：国土地理院
+      {scene.kind === 'aerial' && AERIAL_LAYERS[scene.layer].note && `（${AERIAL_LAYERS[scene.layer].note}）`}
+      {approx && '・円はおおよその位置'}
+    </p>
+  )}
+</figure>
+
+<style>
+  .scene {
+    margin: 0 -1.25rem 2.25rem;
+  }
+  .frame { position: relative; }
+  .frame img { display: block; width: 100%; height: auto; }
+  .year {
+    position: absolute;
+    left: .6rem;
+    top: .6rem;
+    font-size: .8rem;
+    font-weight: 700;
+    color: #fff;
+    background: rgba(0, 0, 0, .55);
+    padding: .1rem .55rem;
+    border-radius: 999px;
+  }
+  .ai-label {
+    position: absolute;
+    right: .6rem;
+    bottom: .6rem;
+    font-size: .8rem;
+    font-weight: 700;
+    color: #fff;
+    background: #6b3fa0;
+    padding: .15rem .65rem;
+    border-radius: 999px;
+  }
+  .ai img { filter: saturate(.85); }
+  figcaption {
+    padding: .7rem 1.25rem 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.7;
+  }
+  .credit, .ai-note {
+    padding: .25rem 1.25rem 0;
+    margin: 0;
+    font-size: .72rem;
+    color: var(--muted);
+  }
+  .ai-note { color: #6b3fa0; }
+  .timeline {
+    list-style: none;
+    margin: 0 1.25rem;
+    padding: 1rem 1.1rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .timeline li {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: .75rem;
+    padding: .45rem 0;
+    margin: 0;
+    border-left: 2px solid var(--accent);
+    padding-left: .9rem;
+    position: relative;
+  }
+  .timeline li::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: .95rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .t-year { font-weight: 700; color: var(--accent); font-size: .9rem; }
+  .t-text { font-size: .95rem; }
+</style>

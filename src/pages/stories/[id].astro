@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import PlaceMap from '../../components/PlaceMap.astro';
+import Scene from '../../components/Scene.astro';
 import { CLAIM_TYPES } from '../../content.config';
 import { getPlaces, getVisibleStories, type Story } from '../../lib/content';
 import { formatDate, url } from '../../lib/url';
@@ -19,7 +20,6 @@ const places = d.places.map((p) => placeMap.get(p.id)!);
 const related = d.related
   .map((r) => all.find((s) => s.id === r.id))
   .filter((s): s is Story => Boolean(s));
-const image = d.images[0];
 const sourceTitle = (id: string) => d.sources.find((s) => s.id === id)?.title ?? id;
 ---
 
@@ -33,16 +33,16 @@ const sourceTitle = (id: string) => d.sources.find((s) => s.id === id)?.title ??
 
     <h1>{d.title}</h1>
 
-    {image && (
-      <figure class="hero">
-        <img src={url(image.src)} alt={image.alt} loading="eager" />
-        <figcaption>{image.credit}（{image.license}）</figcaption>
-      </figure>
-    )}
-
     <p class="hook">{d.hook}</p>
 
-    <div class="body"><Content /></div>
+    <div class="scenes">
+      {d.scenes.map((scene) => <Scene {scene} places={placeMap} sources={d.sources} />)}
+    </div>
+
+    <details class="more">
+      <summary>くわしく読む</summary>
+      <div class="body"><Content /></div>
+    </details>
 
     {d.status === 'review' && (
       <p class="review-note">
@@ -122,9 +122,19 @@ const sourceTitle = (id: string) => d.sources.find((s) => s.id === id)?.title ??
   article { padding-top: .5rem; }
   .meta { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0 0; }
   h1 { font-size: 1.5rem; margin: .6rem 0 1rem; }
-  .hero { margin: 0 -1.25rem 1rem; }
-  .hero img { width: 100%; display: block; }
-  .hero figcaption { font-size: .75rem; color: var(--muted); padding: .3rem 1.25rem 0; }
+  .more {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: .2rem 1.1rem;
+  }
+  .more summary {
+    cursor: pointer;
+    font-weight: 700;
+    padding: .7rem 0;
+    color: var(--accent);
+  }
+  .more[open] summary { border-bottom: 1px solid var(--line); margin-bottom: 1rem; }
   .hook {
     font-size: 1.1rem;
     font-weight: 600;
