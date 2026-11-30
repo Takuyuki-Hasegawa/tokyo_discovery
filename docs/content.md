@@ -1,0 +1,53 @@
+# コンテンツの書き方
+
+場所とストーリーを分けて、1件1ファイルで書きます。形は `src/content.config.ts` で決めていて、合わないとビルドが止まります。
+
+## 場所 `content/places/<id>.json`
+
+| 項目 | 内容 |
+|---|---|
+| name | 場所の名前 |
+| area | エリア（例：明大前） |
+| address | 住所 |
+| lat, lng | 緯度・経度 |
+| precision | `exact`（確定）／`approximate`（おおよそ。現地で確認する） |
+| note | メモ（任意） |
+
+## ストーリー `content/stories/<id>.md`
+
+先頭（`---` の間）に情報を書き、その下に本文を Markdown で書きます。
+
+| 項目 | 内容 |
+|---|---|
+| title | タイトル |
+| hook | 導入文（120字まで） |
+| genres | 歴史／建築／地形／文化／人物／出来事／街の変遷／隠れた名所 から1つ以上 |
+| era | 年代。`label`（表示用）と、わかれば `from`・`to`（西暦） |
+| places | 関係する場所の id（1つ以上） |
+| visit_tips | 訪れるときのヒント |
+| claims | 本文の要になる主張。`text`・`type`・`sources` |
+| sources | 出典。`id`・`title`・`publisher`・`author`・`published`・`url`・`accessed`（確認日） |
+| images | 画像。`src`・`alt`・`credit`・`license`・`source_url` |
+| related | 関連するストーリーの id |
+| status | `draft`（出さない）／`review`（「確認中」付きで出す）／`published` |
+| author, created, updated | 作成者・作成日・更新日 |
+| feature_date | 「今日の発見」に出したい日（任意） |
+
+### 主張の type
+
+| type | 意味 | 出典 |
+|---|---|---|
+| fact | 確認できた事実 | 必須 |
+| interpretation | 資料から導ける解釈 | 必須 |
+| legend | 地域の言い伝え | 任意 |
+| unverified | 未確認 | 任意 |
+
+出典が確認できない内容は、本文でも断定しないでください。
+
+## 画像
+
+外部の写真は、利用条件を確かめたものだけを使います。公開されているからといって転載しないでください。自分で撮った写真が基本です。
+
+## 書き出し
+
+ビルドすると、出ているストーリーと場所をまとめた `all.json` ができます。
