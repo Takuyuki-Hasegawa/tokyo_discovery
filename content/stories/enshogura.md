@@ -19,15 +19,6 @@ scenes:
     place: meiji-izumi-campus
     zoom: 16
     caption: 戦後すぐと今。墓地の形は、ほとんど変わっていません。
-  - kind: ai
-    src: /images/ai/enshogura-edo.jpg
-    alt: 林の中の小道の先に、白壁に黒い瓦屋根の蔵が並び、刀を差した見張りが立つ想像図
-    year: 江戸時代
-    caption: 江戸のころの塩硝蔵を、想像で描いてみました。
-    model: FLUX.1 schnell
-    based_on:
-      - 杉並区の案内板（幕府が弾薬をしまう蔵を置いた）
-      - 江戸の蔵の一般的な姿（白壁・瓦屋根）
   - kind: timeline
     caption: 弾薬庫から、墓地と大学へ。
     items:

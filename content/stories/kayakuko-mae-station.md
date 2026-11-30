@@ -48,16 +48,6 @@ scenes:
     credit: 明治大学（明治大学史資料センター所蔵）
     license: CC BY
     source_url: https://m-archives.meiji.jp/Content/Detail/HI00000543
-  - kind: ai
-    src: /images/ai/meidaimae-1947.jpg
-    alt: 木造の小さな駅舎の前の土の広場を、もんぺ姿の女性や自転車を押す駅員が行き交う想像図
-    year: 1947年ごろ
-    caption: 戦争が終わったばかりのころの駅前を、想像で描いてみました。
-    model: FLUX.1 schnell
-    prompt: "Old colorized photograph, Japan 1947, postwar Tokyo suburb. The small dirt square in front of a tiny one-story Japanese wooden railway station with a dark kawara tiled roof and wooden plank walls, a vertical wooden name board without readable letters. Japanese people only: a Japanese woman in monpe trousers and headscarf carrying a furoshiki bundle, Japanese men with short black hair in worn army-surplus jackets and caps, Japanese schoolchildren, a man pushing an old bicycle loaded with goods. Low wooden Japanese shop houses with noren curtains, wooden utility poles, zelkova trees, hazy sky. Eye-level, documentary style, muted faded colors, film grain, realistic."
-    based_on:
-      - 1939年と1950年代の駅舎の写真（木造・瓦屋根）
-      - 1945年の空中写真（駅のまわりの家並み）
   - kind: photo
     src: /images/meiji/HI00000566.jpg
     alt: 線路沿いの細い道に、菓子店や割烹の看板が並び、買い物客が歩いている

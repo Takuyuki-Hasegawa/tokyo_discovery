@@ -18,7 +18,7 @@ const info = AERIAL_LAYERS[layer];
 <div class="aerial">
   <div class="tiles">
     {tiles.map((t) => (
-      <img src={t.src} alt="" loading="lazy" decoding="async" style={`left:${t.left}px;top:${t.top}px`} />
+      <img src={t.src} alt="" loading="lazy" decoding="async" style={`left:${t.left}px;top:${t.top}px;width:${t.size}px;height:${t.size}px`} />
     ))}
   </div>
   <span class={approximate ? 'marker approx' : 'marker'}></span>
@@ -34,7 +34,7 @@ const info = AERIAL_LAYERS[layer];
     background: #ddd;
   }
   .tiles { position: absolute; left: 50%; top: 50%; }
-  .tiles img { position: absolute; width: 256px; height: 256px; max-width: none; }
+  .tiles img { position: absolute; max-width: none; }
   .marker {
     position: absolute;
     left: 50%;

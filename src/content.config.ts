@@ -64,7 +64,7 @@ const scene = z.discriminatedUnion('kind', [
     kind: z.literal('aerial'),
     layer: AERIAL,
     place: reference('places'),
-    zoom: z.number().int().min(14).max(17).default(17),
+    zoom: z.number().int().min(14).max(19).default(17),
     caption: z.string(),
   }),
   // 昔と今の空中写真を、つまみで見比べる
@@ -73,7 +73,7 @@ const scene = z.discriminatedUnion('kind', [
     before: AERIAL,
     after: AERIAL,
     place: reference('places'),
-    zoom: z.number().int().min(14).max(17).default(17),
+    zoom: z.number().int().min(14).max(19).default(17),
     caption: z.string(),
   }),
   // 写真（自分で撮ったもの、または利用条件を確かめたもの）

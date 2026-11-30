@@ -20,7 +20,7 @@ const { lat, lng, before, after, zoom = 17, approximate = false } = Astro.props;
   <span class="tag left">{AERIAL_LAYERS[before].label}</span>
   <span class="tag right">{AERIAL_LAYERS[after].label}</span>
   <span class="handle" aria-hidden="true"></span>
-  <input type="range" min="0" max="100" value="50" aria-label="昔と今を見比べる" />
+  <input type="range" min="0" max="100" value="75" aria-label="昔と今を見比べる" />
 </before-after>
 
 <script>
@@ -37,7 +37,7 @@ const { lat, lng, before, after, zoom = 17, approximate = false } = Astro.props;
 
 <style>
   .compare {
-    --pos: 50%;
+    --pos: 75%;
     display: block;
     position: relative;
     aspect-ratio: 4 / 3;

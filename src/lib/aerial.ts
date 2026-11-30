@@ -2,10 +2,10 @@
 // https://maps.gsi.go.jp/development/ichiran.html
 
 export const AERIAL_LAYERS = {
-  '1945': { id: 'ort_USA10', ext: 'png', label: '1945〜1950年', note: '米軍撮影' },
-  '1960s': { id: 'ort_old10', ext: 'png', label: '1961〜1969年', note: '' },
-  '1970s': { id: 'gazo1', ext: 'jpg', label: '1974〜1978年', note: '' },
-  now: { id: 'seamlessphoto', ext: 'jpg', label: '現在', note: '全国最新写真' },
+  '1945': { id: 'ort_USA10', ext: 'png', maxZoom: 17, label: '1945〜1950年', note: '米軍撮影' },
+  '1960s': { id: 'ort_old10', ext: 'png', maxZoom: 17, label: '1961〜1969年', note: '' },
+  '1970s': { id: 'gazo1', ext: 'jpg', maxZoom: 17, label: '1974〜1978年', note: '' },
+  now: { id: 'seamlessphoto', ext: 'jpg', maxZoom: 18, label: '現在', note: '全国最新写真' },
 } as const;
 
 export type AerialLayer = keyof typeof AERIAL_LAYERS;
@@ -18,12 +18,17 @@ export interface Tile {
   src: string;
   left: number; // 中心点からの px
   top: number;
+  size: number; // 表示する大きさ（px）。写真がない細かさまで寄るときは、粗いタイルを引き伸ばす
 }
 
-// 中心の座標のまわり (size x size) のタイルを、中心点からの位置つきで返す
-export function tilesAround(lat: number, lng: number, zoom: number, layer: AerialLayer, size = 5): Tile[] {
-  const { id, ext } = AERIAL_LAYERS[layer];
-  const n = 2 ** zoom;
+// 中心の座標のまわりのタイルを、中心点からの位置つきで返す。
+// zoom がその年の写真の細かさを超えるときは、いちばん細かいタイルを引き伸ばして使う（少しぼやける）
+export function tilesAround(lat: number, lng: number, zoom: number, layer: AerialLayer): Tile[] {
+  const { id, ext, maxZoom } = AERIAL_LAYERS[layer];
+  const z = Math.min(zoom, maxZoom);
+  const px = 256 * 2 ** (zoom - z);
+  const size = px > 256 ? 3 : 5;
+  const n = 2 ** z;
   const fx = ((lng + 180) / 360) * n;
   const r = (lat * Math.PI) / 180;
   const fy = ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n;
@@ -34,9 +39,10 @@ export function tilesAround(lat: number, lng: number, zoom: number, layer: Aeria
   for (let dy = -half; dy <= half; dy++) {
     for (let dx = -half; dx <= half; dx++) {
       tiles.push({
-        src: `https://cyberjapandata.gsi.go.jp/xyz/${id}/${zoom}/${cx + dx}/${cy + dy}.${ext}`,
-        left: Math.round((cx + dx - fx) * 256),
-        top: Math.round((cy + dy - fy) * 256),
+        src: `https://cyberjapandata.gsi.go.jp/xyz/${id}/${z}/${cx + dx}/${cy + dy}.${ext}`,
+        left: Math.round((cx + dx - fx) * px),
+        top: Math.round((cy + dy - fy) * px),
+        size: px,
       });
     }
   }
