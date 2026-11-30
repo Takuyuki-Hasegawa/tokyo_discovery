@@ -1,0 +1,79 @@
+---
+import { url } from '../lib/url';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title, description = 'いつもの街に、知らなかった面白さを。' } = Astro.props;
+const pageTitle = title ? `${title}｜東京の発見` : '東京の発見';
+---
+
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#faf8f4" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href={url('/')} class="site-name">東京の発見</a>
+    </header>
+    <main>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #faf8f4;
+    --text: #2a2723;
+    --muted: #7a736a;
+    --line: #e6e0d6;
+    --accent: #8a4b2a;
+    --card: #ffffff;
+    --review: #b7791f;
+    --radius: 12px;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+    line-height: 1.8;
+  }
+  main { max-width: 36rem; margin: 0 auto; padding: 0 1.25rem 5rem; }
+  a { color: var(--accent); }
+  h1, h2, h3 { line-height: 1.45; }
+  .site-header {
+    max-width: 36rem;
+    margin: 0 auto;
+    padding: 1rem 1.25rem .5rem;
+  }
+  .site-name {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: .08em;
+    font-size: .95rem;
+  }
+  .badge {
+    display: inline-block;
+    font-size: .75rem;
+    line-height: 1.6;
+    padding: 0 .55rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    background: var(--card);
+    white-space: nowrap;
+  }
+  .badge.review { border-color: var(--review); color: var(--review); }
+</style>

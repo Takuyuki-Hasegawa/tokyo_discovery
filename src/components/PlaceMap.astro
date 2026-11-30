@@ -1,0 +1,66 @@
+---
+// 場所を国土地理院の地図に表示する。おおよその場所は円で示す。
+import type { Place } from '../lib/content';
+
+interface Props {
+  places: Place[];
+  height?: string;
+}
+const { places, height = '240px' } = Astro.props;
+const points = places.map((p) => ({
+  name: p.data.name,
+  lat: p.data.lat,
+  lng: p.data.lng,
+  approximate: p.data.precision === 'approximate',
+}));
+---
+
+<place-map data-points={JSON.stringify(points)} style={`height:${height}`}></place-map>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  type Point = { name: string; lat: number; lng: number; approximate: boolean };
+
+  class PlaceMap extends HTMLElement {
+    connectedCallback() {
+      const points: Point[] = JSON.parse(this.dataset.points ?? '[]');
+      const map = L.map(this, { scrollWheelZoom: false, attributionControl: true });
+      L.tileLayer('https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png', {
+        attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html">国土地理院</a>',
+        maxZoom: 18,
+      }).addTo(map);
+
+      const bounds: [number, number][] = [];
+      for (const p of points) {
+        const ll: [number, number] = [p.lat, p.lng];
+        bounds.push(ll);
+        if (p.approximate) {
+          L.circle(ll, { radius: 60, color: '#8a4b2a', weight: 1, fillOpacity: 0.15 })
+            .addTo(map)
+            .bindPopup(`${p.name}<br><small>おおよその位置</small>`);
+        } else {
+          L.circleMarker(ll, { radius: 8, color: '#fff', weight: 2, fillColor: '#8a4b2a', fillOpacity: 1 })
+            .addTo(map)
+            .bindPopup(p.name);
+        }
+      }
+      // 寄りすぎると地図の文字が大きくなり周りが見えないので 16 まで
+      if (bounds.length === 1) map.setView(bounds[0], 16);
+      else map.fitBounds(bounds, { padding: [40, 40], maxZoom: 16 });
+    }
+  }
+  customElements.define('place-map', PlaceMap);
+</script>
+
+<style>
+  place-map {
+    display: block;
+    width: 100%;
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    z-index: 0;
+  }
+</style>

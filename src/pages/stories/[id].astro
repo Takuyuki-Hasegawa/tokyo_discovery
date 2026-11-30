@@ -1,0 +1,174 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PlaceMap from '../../components/PlaceMap.astro';
+import { CLAIM_TYPES } from '../../content.config';
+import { getPlaces, getVisibleStories, type Story } from '../../lib/content';
+import { formatDate, url } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const stories = await getVisibleStories();
+  return stories.map((story) => ({ params: { id: story.id }, props: { story, all: stories } }));
+}
+
+const { story, all } = Astro.props as { story: Story; all: Story[] };
+const { Content } = await render(story);
+const d = story.data;
+const placeMap = await getPlaces();
+const places = d.places.map((p) => placeMap.get(p.id)!);
+const related = d.related
+  .map((r) => all.find((s) => s.id === r.id))
+  .filter((s): s is Story => Boolean(s));
+const image = d.images[0];
+const sourceTitle = (id: string) => d.sources.find((s) => s.id === id)?.title ?? id;
+---
+
+<Base title={d.title} description={d.hook}>
+  <article>
+    <p class="meta">
+      {d.genres.map((g) => <span class="badge">{g}</span>)}
+      <span class="badge">{d.era.label}</span>
+      {d.status === 'review' && <span class="badge review">確認中</span>}
+    </p>
+
+    <h1>{d.title}</h1>
+
+    {image && (
+      <figure class="hero">
+        <img src={url(image.src)} alt={image.alt} loading="eager" />
+        <figcaption>{image.credit}（{image.license}）</figcaption>
+      </figure>
+    )}
+
+    <p class="hook">{d.hook}</p>
+
+    <div class="body"><Content /></div>
+
+    {d.status === 'review' && (
+      <p class="review-note">
+        この発見はまだ確認中です。現地や資料での確認が済んでいない内容を含みます。
+      </p>
+    )}
+
+    <section>
+      <h2>場所</h2>
+      <ul class="places">
+        {places.map((p) => (
+          <li>
+            <strong>{p.data.name}</strong>
+            <span class="address">{p.data.address}</span>
+            {p.data.precision === 'approximate' && <span class="badge">おおよその位置</span>}
+          </li>
+        ))}
+      </ul>
+      <PlaceMap places={places} />
+    </section>
+
+    {d.visit_tips.length > 0 && (
+      <section>
+        <h2>訪れるときに</h2>
+        <ul class="tips">{d.visit_tips.map((t) => <li>{t}</li>)}</ul>
+      </section>
+    )}
+
+    <section>
+      <h2>何がどこまで確かか</h2>
+      <ul class="claims">
+        {d.claims.map((c) => (
+          <li>
+            <span class={`badge claim-${c.type}`}>{CLAIM_TYPES[c.type]}</span>
+            <span>{c.text}</span>
+            {c.sources.length > 0 && (
+              <small class="claim-src">出典：{c.sources.map(sourceTitle).join('、')}</small>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section>
+      <h2>情報源・参考資料</h2>
+      <ol class="sources">
+        {d.sources.map((s) => (
+          <li>
+            {s.url ? <a href={s.url} rel="noopener" target="_blank">{s.title}</a> : s.title}
+            <small>
+              {[s.publisher, s.author, s.published && formatDate(s.published)].filter(Boolean).join('／')}
+              {' '}（{formatDate(s.accessed)}確認）
+            </small>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    {related.length > 0 && (
+      <section>
+        <h2>つながる発見</h2>
+        <ul class="related">
+          {related.map((r) => (
+            <li><a href={url(`/stories/${r.id}/`)}>{r.data.title}</a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <p class="footer-meta">
+      {d.author}・{formatDate(d.updated)}更新
+    </p>
+  </article>
+</Base>
+
+<style>
+  article { padding-top: .5rem; }
+  .meta { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0 0; }
+  h1 { font-size: 1.5rem; margin: .6rem 0 1rem; }
+  .hero { margin: 0 -1.25rem 1rem; }
+  .hero img { width: 100%; display: block; }
+  .hero figcaption { font-size: .75rem; color: var(--muted); padding: .3rem 1.25rem 0; }
+  .hook {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin: 0 0 1.5rem;
+    padding-left: .9rem;
+    border-left: 3px solid var(--accent);
+  }
+  .body :global(p) { margin: 0 0 1.2rem; }
+  .review-note {
+    font-size: .85rem;
+    color: var(--review);
+    background: #fdf6e8;
+    border-radius: var(--radius);
+    padding: .75rem 1rem;
+  }
+  section { margin-top: 2.5rem; }
+  h2 {
+    font-size: .9rem;
+    letter-spacing: .08em;
+    color: var(--muted);
+    margin: 0 0 .8rem;
+    padding-bottom: .4rem;
+    border-bottom: 1px solid var(--line);
+  }
+  ul, ol { padding-left: 1.2rem; margin: 0; }
+  li { margin-bottom: .6rem; }
+  .places { list-style: none; padding: 0; margin-bottom: 1rem; }
+  .places li { display: flex; flex-wrap: wrap; gap: .25rem .6rem; align-items: baseline; }
+  .address { color: var(--muted); font-size: .85rem; }
+  .claims { list-style: none; padding: 0; }
+  .claims li {
+    display: grid;
+    gap: .25rem;
+    padding: .75rem 0;
+    border-bottom: 1px dashed var(--line);
+    margin: 0;
+    font-size: .92rem;
+  }
+  .claims .badge { justify-self: start; }
+  .claim-fact { border-color: #4a7a52; color: #4a7a52; }
+  .claim-interpretation { border-color: #4a6a8a; color: #4a6a8a; }
+  .claim-legend { border-color: #8a5a8a; color: #8a5a8a; }
+  .claim-unverified { border-color: var(--review); color: var(--review); }
+  .claim-src, .sources small { display: block; color: var(--muted); font-size: .78rem; line-height: 1.6; }
+  .sources li { font-size: .9rem; }
+  .footer-meta { margin-top: 3rem; color: var(--muted); font-size: .8rem; }
+</style>

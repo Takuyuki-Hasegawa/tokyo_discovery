@@ -1,26 +1,38 @@
 ---
-const base = import.meta.env.BASE_URL;
+// 仮のトップ。作業5で「今日の発見」に置き換える。
+import Base from '../layouts/Base.astro';
+import { getVisibleStories } from '../lib/content';
+import { url } from '../lib/url';
+
+const stories = await getVisibleStories();
 ---
 
-<html lang="ja">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href={`${base.replace(/\/$/, '')}/favicon.svg`} />
-    <title>東京の発見</title>
-    <style>
-      body { margin: 0; font-family: system-ui, sans-serif; color: #222; background: #faf8f4; }
-      main { max-width: 32rem; margin: 0 auto; padding: 3rem 1.5rem; }
-      h1 { font-size: 1.6rem; margin: 0 0 1rem; }
-      p { line-height: 1.8; }
-      .note { color: #777; font-size: .9rem; }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1>東京の発見</h1>
-      <p>いつもの街に、知らなかった面白さを。</p>
-      <p class="note">準備中です。</p>
-    </main>
-  </body>
-</html>
+<Base>
+  <p class="lead">いつもの街に、知らなかった面白さを。</p>
+  <ul class="list">
+    {stories.map((s) => (
+      <li>
+        <a href={url(`/stories/${s.id}/`)}>
+          <strong>{s.data.title}</strong>
+          <span>{s.data.hook}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .lead { color: var(--muted); margin: .5rem 0 1.5rem; }
+  .list { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
+  .list a {
+    display: grid;
+    gap: .3rem;
+    padding: 1rem 1.1rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-decoration: none;
+  }
+  .list span { color: var(--muted); font-size: .9rem; }
+</style>
