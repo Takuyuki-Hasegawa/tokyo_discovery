@@ -40,7 +40,7 @@ const toYmd = (d: Date) => d.toISOString().slice(0, 10);
     })}
   </div>
 
-  <p class="more"><a href={url('/stories/')}>ほかの発見も見る（{stories.length}件）</a></p>
+  <a class="more" href={url('/stories/')}>これまでの発見をぜんぶ見る（{stories.length}件）</a>
 </Base>
 
 <script>
@@ -91,5 +91,15 @@ const toYmd = (d: Date) => d.toISOString().slice(0, 10);
     padding: .85rem;
     border-radius: 999px;
   }
-  .more { text-align: center; margin-top: 1.5rem; font-size: .9rem; }
+  .more {
+    display: block;
+    text-align: center;
+    margin-top: .8rem;
+    padding: .8rem;
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+  }
 </style>
