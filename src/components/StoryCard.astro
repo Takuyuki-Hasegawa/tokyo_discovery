@@ -1,5 +1,6 @@
 ---
 import Thumb from './Thumb.astro';
+import FavButton from './FavButton.astro';
 import type { Place, Story } from '../lib/content';
 import { url } from '../lib/url';
 
@@ -12,6 +13,7 @@ const d = story.data;
 const area = places.get(d.places[0].id)!.data.area;
 ---
 
+<div class="wrap">
 <a class="card" href={url(`/stories/${story.id}/`)}>
   <Thumb {story} {places} />
   <div class="text">
@@ -23,8 +25,12 @@ const area = places.get(d.places[0].id)!.data.area;
     <span class="hook">{d.hook}</span>
   </div>
 </a>
+<div class="fav"><FavButton id={story.id} compact /></div>
+</div>
 
 <style>
+  .wrap { position: relative; }
+  .fav { position: absolute; top: .6rem; right: .6rem; z-index: 1; }
   .card {
     display: block;
     background: var(--card);

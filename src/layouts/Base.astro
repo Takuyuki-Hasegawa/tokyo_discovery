@@ -23,6 +23,8 @@ const pageTitle = title ? `${title}｜東京の発見` : '東京の発見';
     <meta name="description" content={description} />
     <meta name="theme-color" content="#faf8f4" />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="apple-touch-icon" href={url('/icons/apple-touch-icon.png')} />
+    <link rel="manifest" href={url('/manifest.webmanifest')} />
     <title>{pageTitle}</title>
   </head>
   <body>
@@ -39,6 +41,12 @@ const pageTitle = title ? `${title}｜東京の発見` : '東京の発見';
         </a>
       ))}
     </nav>
+    <script is:inline define:vars={{ sw: url('/sw.js'), scope: url('/') }}>
+      // ホーム画面に追加できるようにし、一度見たページはオフラインでも開けるようにする
+      if ('serviceWorker' in navigator && location.hostname !== 'localhost') {
+        navigator.serviceWorker.register(sw, { scope });
+      }
+    </script>
   </body>
 </html>
 

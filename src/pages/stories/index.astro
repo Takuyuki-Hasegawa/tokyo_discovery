@@ -1,23 +1,103 @@
 ---
 import Base from '../../layouts/Base.astro';
 import StoryCard from '../../components/StoryCard.astro';
+import { GENRES } from '../../content.config';
 import { getPlaces, getVisibleStories } from '../../lib/content';
 
 const stories = await getVisibleStories();
 const places = await getPlaces();
+const areaOf = (s: (typeof stories)[number]) => places.get(s.data.places[0].id)!.data.area;
+
+// 絞り込みの候補は、実際に使われているものだけ出す
+const genres = GENRES.filter((g) => stories.some((s) => s.data.genres.includes(g)));
+const areas = [...new Set(stories.map(areaOf))];
 ---
 
 <Base title="一覧" tab="list">
-  <h1 class="page-title">発見の一覧 <small>{stories.length}件</small></h1>
-  <ul class="grid">
-    {stories.map((story) => (
-      <li><StoryCard {story} {places} /></li>
-    ))}
-  </ul>
+  <h1 class="page-title">発見の一覧 <small id="count">{stories.length}件</small></h1>
+
+  <story-filter>
+    <div class="chips" role="group" aria-label="絞り込み">
+      <button type="button" class="chip fav" data-group="fav" data-value="1" aria-pressed="false">★ お気に入り</button>
+      {areas.length > 1 && areas.map((a) => (
+        <button type="button" class="chip" data-group="area" data-value={a} aria-pressed="false">{a}</button>
+      ))}
+      {genres.map((g) => (
+        <button type="button" class="chip" data-group="genre" data-value={g} aria-pressed="false">{g}</button>
+      ))}
+    </div>
+
+    <ul class="grid">
+      {stories.map((story) => (
+        <li data-id={story.id} data-area={areaOf(story)} data-genres={story.data.genres.join('|')}>
+          <StoryCard {story} {places} />
+        </li>
+      ))}
+    </ul>
+    <p class="empty" hidden>この条件の発見はまだありません。</p>
+  </story-filter>
 </Base>
 
+<script>
+  import { getFavorites } from '../../lib/favorites';
+
+  // 種類（お気に入り・エリア・ジャンル）ごとに1つまで選べる。同じものをもう一度押すと外れる。
+  class StoryFilter extends HTMLElement {
+    picked: Record<string, string | undefined> = {};
+
+    connectedCallback() {
+      this.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) =>
+        b.addEventListener('click', () => {
+          const { group, value } = b.dataset as { group: string; value: string };
+          this.picked[group] = this.picked[group] === value ? undefined : value;
+          this.apply();
+        }),
+      );
+      window.addEventListener('favorites-change', () => this.apply());
+      this.apply();
+    }
+
+    apply() {
+      const favs = getFavorites();
+      const { fav, area, genre } = this.picked;
+      let shown = 0;
+      this.querySelectorAll<HTMLLIElement>('.grid > li').forEach((li) => {
+        const ok =
+          (!fav || favs.has(li.dataset.id!)) &&
+          (!area || li.dataset.area === area) &&
+          (!genre || li.dataset.genres!.split('|').includes(genre));
+        li.hidden = !ok;
+        if (ok) shown++;
+      });
+      this.querySelectorAll<HTMLButtonElement>('.chip').forEach((b) =>
+        b.setAttribute('aria-pressed', String(this.picked[b.dataset.group!] === b.dataset.value)),
+      );
+      (this.querySelector('.empty') as HTMLElement).hidden = shown > 0;
+      const count = document.getElementById('count');
+      if (count) count.textContent = `${shown}件`;
+    }
+  }
+  customElements.define('story-filter', StoryFilter);
+</script>
+
 <style>
-  .page-title { font-size: 1.2rem; margin: .5rem 0 1rem; }
+  .page-title { font-size: 1.2rem; margin: .5rem 0 .8rem; }
   .page-title small { font-size: .85rem; color: var(--muted); font-weight: 400; margin-left: .3rem; }
+  story-filter { display: block; }
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1rem; }
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 999px;
+    padding: .3rem .8rem;
+    font: inherit;
+    font-size: .82rem;
+    cursor: pointer;
+  }
+  .chip.fav { color: var(--accent); font-weight: 700; }
+  .chip[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: #fff; }
   .grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
+  .grid > li[hidden] { display: none; }
+  .empty { color: var(--muted); text-align: center; padding: 2rem 0; }
 </style>

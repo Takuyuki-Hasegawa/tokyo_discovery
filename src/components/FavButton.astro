@@ -1,0 +1,74 @@
+---
+// お気に入りに入れる・外すボタン。
+interface Props {
+  id: string;
+  compact?: boolean; // カードの上に重ねる小さい形
+}
+const { id, compact = false } = Astro.props;
+---
+
+<fav-button data-id={id} class={compact ? 'compact' : ''}>
+  <button type="button" aria-pressed="false">
+    <span class="star" aria-hidden="true">☆</span>
+    <span class="label">{compact ? '' : 'お気に入り'}</span>
+  </button>
+</fav-button>
+
+<script>
+  import { getFavorites, toggleFavorite } from '../lib/favorites';
+
+  class FavButton extends HTMLElement {
+    connectedCallback() {
+      const id = this.dataset.id!;
+      const button = this.querySelector('button')!;
+      const draw = () => {
+        const on = getFavorites().has(id);
+        button.setAttribute('aria-pressed', String(on));
+        button.setAttribute('aria-label', on ? 'お気に入りから外す' : 'お気に入りに入れる');
+        this.querySelector('.star')!.textContent = on ? '★' : '☆';
+        if (!this.classList.contains('compact')) {
+          this.querySelector('.label')!.textContent = on ? 'お気に入り済み' : 'お気に入り';
+        }
+      };
+      button.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        toggleFavorite(id);
+      });
+      window.addEventListener('favorites-change', draw);
+      draw();
+    }
+  }
+  customElements.define('fav-button', FavButton);
+</script>
+
+<style>
+  fav-button { display: inline-block; }
+  button {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: .3rem .85rem;
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  button[aria-pressed='true'] { color: var(--accent); border-color: var(--accent); }
+  .star { font-size: 1.05rem; line-height: 1; }
+  .compact button {
+    padding: 0;
+    width: 2.4rem;
+    height: 2.4rem;
+    justify-content: center;
+    background: rgba(255, 255, 255, .92);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .25);
+    border: none;
+  }
+  .compact .star { font-size: 1.3rem; }
+  .compact .label { display: none; }
+</style>
