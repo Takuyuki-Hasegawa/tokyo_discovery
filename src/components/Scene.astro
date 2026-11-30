@@ -13,6 +13,14 @@ interface Props {
 const { scene, places } = Astro.props;
 const place = 'place' in scene ? places.get(scene.place.id)! : undefined;
 const approx = place?.data.precision === 'approximate';
+// 輪郭を描く場所を、場所のデータから引いてくる
+const highlights =
+  'highlights' in scene
+    ? scene.highlights.map((h) => {
+        const o = places.get(h.place.id)!.data.outline!;
+        return { label: h.label, note: h.note, kind: o.kind, parts: o.parts };
+      })
+    : [];
 ---
 
 <figure class={`scene scene-${scene.kind}`}>
@@ -28,6 +36,7 @@ const approx = place?.data.precision === 'approximate';
       after={scene.after}
       zoom={scene.zoom}
       approximate={approx}
+      {highlights}
     />
   )}
 
@@ -70,7 +79,8 @@ const approx = place?.data.precision === 'approximate';
     <p class="credit">
       空中写真：国土地理院
       {scene.kind === 'aerial' && AERIAL_LAYERS[scene.layer].note && `（${AERIAL_LAYERS[scene.layer].note}）`}
-      {approx && '・円はおおよその位置'}
+      {approx && highlights.length === 0 && '・円はおおよその位置'}
+      {highlights.length > 0 && '・輪郭：© OpenStreetMap contributors など'}
     </p>
   )}
 </figure>

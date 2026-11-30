@@ -21,6 +21,13 @@ export interface Tile {
   size: number; // 表示する大きさ（px）。写真がない細かさまで寄るときは、粗いタイルを引き伸ばす
 }
 
+// 経緯度を、その寄せ方（zoom）での世界のピクセル座標にする
+export function worldPx(lat: number, lng: number, zoom: number): [number, number] {
+  const n = 256 * 2 ** zoom;
+  const r = (lat * Math.PI) / 180;
+  return [((lng + 180) / 360) * n, ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n];
+}
+
 // 中心の座標のまわりのタイルを、中心点からの位置つきで返す。
 // zoom がその年の写真の細かさを超えるときは、いちばん細かいタイルを引き伸ばして使う（少しぼやける）
 export function tilesAround(lat: number, lng: number, zoom: number, layer: AerialLayer): Tile[] {

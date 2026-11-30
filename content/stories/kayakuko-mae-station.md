@@ -12,7 +12,13 @@ scenes:
     before: '1945'
     after: now
     place: meidaimae-station
-    caption: つまみを左右に動かして、戦後すぐと今の明大前駅のまわりを見比べてみてください。
+    zoom: 16
+    caption: 戦後すぐと今。黄色の線が、駅名のもとになった火薬庫の跡（今の明治大学）です。
+    point: 駅のすぐ北に、駅名のもとになった火薬庫の跡（今の明治大学）がある
+    highlights:
+      - place: meiji-izumi-campus
+        label: 明治大学 和泉キャンパス
+        note: もとは陸軍の火薬庫。駅名「火薬庫前」の由来
   - kind: timeline
     caption: 駅の名前は、まわりにあるものに合わせて2回変わりました。
     items:

@@ -13,7 +13,8 @@ scenes:
     after: now
     place: takanawa-chikutei
     zoom: 15
-    caption: 戦後すぐと今。真ん中の線路の束の下から、2019年に海の上の土手（高輪築堤）の石垣が見つかりました。
+    caption: 戦後すぐと今。このあたりの線路の下から、2019年に海の上の土手（高輪築堤）の石垣が見つかりました。
+    point: 海の上の土手（高輪築堤）は、今の線路のあたりの地下に埋まっていた
   - kind: timeline
     caption: 海の上の線路が、150年後に出てきた。
     items:

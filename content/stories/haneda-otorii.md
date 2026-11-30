@@ -14,6 +14,7 @@ scenes:
     place: haneda-otorii
     zoom: 16
     caption: 戦後すぐと今。川の右側は、立ち退きのあと家がなくなった町の跡。今は空港の敷地です。
+    point: 戦後すぐ、川の東側は立ち退きで家がなくなり、今は空港の敷地になっている
   - kind: timeline
     caption: 町が消えて、鳥居が残った。
     items:

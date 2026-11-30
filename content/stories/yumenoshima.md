@@ -13,7 +13,12 @@ scenes:
     after: now
     place: yumenoshima
     zoom: 14
-    caption: 戦後すぐと今。真ん中の小さな島が、のちの夢の島。まわりの海はごみと土で埋められ、今は公園や運動場になっています。
+    caption: 戦後すぐと今。真ん中の小さな島が、のちの夢の島。まわりの海も埋め立てられ、今は公園や運動場になっています。
+    point: 戦後すぐは小さな島だった14号地が、ごみの埋め立てで広がり、今は公園になった
+    highlights:
+      - place: yumenoshima
+        label: 夢の島
+        note: 1957年からごみの埋め立て地。1978年に公園が開園
   - kind: timeline
     caption: 空港予定地 → 海水浴場 → ごみの島 → 公園。
     items:

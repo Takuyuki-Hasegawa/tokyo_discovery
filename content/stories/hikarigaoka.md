@@ -14,6 +14,11 @@ scenes:
     place: hikarigaoka
     zoom: 14
     caption: 戦後すぐと今。真ん中を南北に走る白い線が滑走路。今はその上に団地と公園が広がっています。
+    point: 戦後すぐの飛行場の場所に、今は光が丘の団地と公園が広がる
+    highlights:
+      - place: hikarigaoka
+        label: 光が丘
+        note: 1943年に陸軍の成増飛行場。戦後は米軍住宅グラントハイツ
   - kind: timeline
     caption: 畑 → 飛行場 → 米軍の住宅 → 団地と公園。
     items:

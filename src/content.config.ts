@@ -37,6 +37,14 @@ const places = defineCollection({
     // exact: 地点が確定 / approximate: おおよそ（現地で確認する）
     precision: z.enum(['exact', 'approximate']).default('exact'),
     note: z.string().optional(),
+    // 写真の上に描く輪郭。area は面（公園・池など）、line は線（川の跡・通りなど）。[緯度, 経度] の並び
+    outline: z
+      .object({
+        kind: z.enum(['area', 'line']),
+        parts: z.array(z.array(z.tuple([z.number(), z.number()])).min(2)).min(1),
+        source: z.string(), // 例: OpenStreetMap way/12345、空中写真から手で描いた など
+      })
+      .optional(),
   }),
 });
 
@@ -58,6 +66,12 @@ const claim = z.object({
 
 // 場面：写真＋短い文。上から順にめくって読む
 const AERIAL = z.enum(AERIAL_LAYER_KEYS);
+// 空中写真の上に輪郭を描いて、マウスを当てる・タップすると名前が出る
+const highlight = z.object({
+  place: reference('places'), // 輪郭（outline）を持つ場所
+  label: z.string(),
+  note: z.string().optional(),
+});
 const scene = z.discriminatedUnion('kind', [
   // 空中写真（国土地理院）。場所の座標を中心に切り出す
   z.object({
@@ -74,7 +88,9 @@ const scene = z.discriminatedUnion('kind', [
     after: AERIAL,
     place: reference('places'),
     zoom: z.number().int().min(14).max(19).default(17),
+    point: z.string(), // この比較で言いたいこと（1文）。本文と合っているかの確認に使う（docs/check.md）
     caption: z.string(),
+    highlights: z.array(highlight).default([]),
   }),
   // 写真（自分で撮ったもの、または利用条件を確かめたもの）
   z.object({

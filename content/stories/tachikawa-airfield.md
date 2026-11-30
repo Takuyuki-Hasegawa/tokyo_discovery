@@ -14,6 +14,11 @@ scenes:
     place: showa-kinen-park
     zoom: 14
     caption: 1960年代と今。左側に並んでいた基地の建物が、今は公園の森と原っぱになっています。右の滑走路は今も使われています。
+    point: 1960年代に基地の建物が並んでいた場所が、今の昭和記念公園になった
+    highlights:
+      - place: showa-kinen-park
+        label: 国営昭和記念公園
+        note: 立川飛行場の跡。1983年に第一期が開園
   - kind: timeline
     caption: 陸軍の飛行場 → 米軍基地 → 公園。
     items:

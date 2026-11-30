@@ -6,7 +6,9 @@ export type Place = CollectionEntry<'places'>;
 // 場所・関連ストーリーの参照先が存在するか確かめる。
 // Astro は存在しない参照をログに出すだけでビルドを通してしまうので、ここで止める。
 async function checkReferences(stories: Story[]) {
-  const placeIds = new Set((await getCollection('places')).map((p) => p.id));
+  const allPlaces = await getCollection('places');
+  const placeIds = new Set(allPlaces.map((p) => p.id));
+  const withOutline = new Set(allPlaces.filter((p) => p.data.outline).map((p) => p.id));
   const storyIds = new Set(stories.map((s) => s.id));
   const errors: string[] = [];
   for (const s of stories) {
@@ -16,6 +18,11 @@ async function checkReferences(stories: Story[]) {
     for (const sc of s.data.scenes) {
       if ((sc.kind === 'aerial' || sc.kind === 'compare') && !placeIds.has(sc.place.id)) {
         errors.push(`${s.id}: 場面の場所 "${sc.place.id}" が content/places にありません`);
+      }
+      if (sc.kind === 'compare') {
+        for (const h of sc.highlights) {
+          if (!withOutline.has(h.place.id)) errors.push(`${s.id}: 輪郭を描く場所 "${h.place.id}" に outline がありません`);
+        }
       }
     }
     for (const r of s.data.related) {

@@ -13,7 +13,8 @@ scenes:
     after: now
     place: mihara-bashi
     zoom: 16
-    caption: 戦後すぐと今。黒く写っている太い線が川。今はすべて埋められ、ビルと道路になっています。
+    caption: 戦後すぐと今。黒く写っている太い線が川（三十間堀川など）。今はすべて埋められ、ビルと道路になっています。
+    point: 戦後すぐの銀座には川が流れていたが、今はすべて埋められている
   - kind: timeline
     caption: 川を、がれきで埋める。
     items:

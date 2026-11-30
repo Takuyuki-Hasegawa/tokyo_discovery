@@ -14,6 +14,7 @@ scenes:
     place: meidaimae-footbridge
     zoom: 18
     caption: 戦後すぐと今。縦に走るのが井の頭線の切り通し。印のところを、玉川上水が横切っています。いまはここに人道橋が架かっています。
+    point: 井の頭線の切り通しを玉川上水が横切る場所に、今は人道橋が架かっている
   - kind: timeline
     caption: 「第二の山手線」は、計画だけで終わりました。
     items:

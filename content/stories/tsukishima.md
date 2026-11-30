@@ -14,6 +14,14 @@ scenes:
     place: harumi-tsukishima
     zoom: 14
     caption: 戦後すぐと今。四角い島々は、どれも埋め立てでできた土地。海だったところに、さらに陸が広がっています。
+    point: 月島・晴海は埋め立てでできた土地で、戦後すぐより今のほうが陸が広い
+    highlights:
+      - place: tsukishima-district
+        label: 月島
+        note: 1892年に「月島一号地」として生まれた
+      - place: harumi-district
+        label: 晴海
+        note: 月島より後にできた埋立地
   - kind: timeline
     caption: 海の中に、島を足していく。
     items:

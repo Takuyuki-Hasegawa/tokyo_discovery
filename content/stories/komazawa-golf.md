@@ -14,6 +14,11 @@ scenes:
     place: komazawa-park
     zoom: 15
     caption: 戦後すぐと今。真ん中の白っぽく広い土地が、ゴルフ場の跡。今は競技場や体育館が並ぶ公園です。
+    point: ゴルフ場の跡の広い土地が、今の駒沢オリンピック公園になった
+    highlights:
+      - place: komazawa-park
+        label: 駒沢オリンピック公園
+        note: 1914年に日本人が初めて作ったゴルフ場の跡
   - kind: timeline
     caption: ゴルフ場 → 畑 → 運動場 → 五輪会場。
     items:

@@ -14,6 +14,11 @@ scenes:
     place: yoyogi-park
     zoom: 15
     caption: 戦後すぐと今。白い屋根の住宅が並んでいた場所が、今は森になっています。右上の森は明治神宮。
+    point: 今の代々木公園の森の場所に、アメリカ軍の住宅が並んでいた
+    highlights:
+      - place: yoyogi-park
+        label: 代々木公園
+        note: 戦後は米軍住宅「ワシントンハイツ」、1964年は選手村
   - kind: timeline
     caption: 練兵場 → 米軍の住宅 → 選手村 → 公園。
     items:

@@ -1,0 +1,67 @@
+---
+// 空中写真の上に、場所の輪郭を描く。中心（写真のまん中）からのピクセル位置で描くので、Aerial と必ず同じ中心・寄せ方で使う。
+import { worldPx } from '../lib/aerial';
+
+export interface ResolvedHighlight {
+  label: string;
+  note?: string;
+  kind: 'area' | 'line';
+  parts: [number, number][][];
+}
+interface Props {
+  lat: number;
+  lng: number;
+  zoom: number;
+  items: ResolvedHighlight[];
+}
+const { lat, lng, zoom, items } = Astro.props;
+const [cx, cy] = worldPx(lat, lng, zoom);
+const toPath = (part: [number, number][], close: boolean) =>
+  part
+    .map(([la, ln], i) => {
+      const [x, y] = worldPx(la, ln, zoom);
+      return `${i ? 'L' : 'M'}${(x - cx).toFixed(1)} ${(y - cy).toFixed(1)}`;
+    })
+    .join('') + (close ? 'Z' : '');
+---
+
+{items.length > 0 && (
+  <svg class="hl-layer" aria-hidden="true">
+    {items.map((h, i) => (
+      <g class={`hl hl-${h.kind}`} data-i={i} data-label={h.label} data-note={h.note ?? ''}>
+        {h.parts.map((p) => (
+          <>
+            {h.kind === 'line' && <path class="hit" d={toPath(p, false)} />}
+            <path class="shape" d={toPath(p, h.kind === 'area')} />
+          </>
+        ))}
+      </g>
+    ))}
+  </svg>
+)}
+
+<style>
+  .hl-layer {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1px;
+    height: 1px;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .shape {
+    fill: rgba(255, 196, 0, .12);
+    stroke: #ffc400;
+    stroke-width: 2.5;
+    stroke-dasharray: 7 4;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, .8));
+    pointer-events: all;
+    transition: fill .15s, stroke-width .15s;
+  }
+  .hl-line .shape { fill: none; stroke-width: 4; pointer-events: stroke; }
+  .hit { fill: none; stroke: transparent; stroke-width: 22; pointer-events: stroke; }
+  :global(.hl.on) .shape { fill: rgba(255, 196, 0, .3); stroke-width: 4; stroke-dasharray: none; }
+  :global(.hl-line.on) .shape { fill: none; stroke-width: 6; }
+</style>

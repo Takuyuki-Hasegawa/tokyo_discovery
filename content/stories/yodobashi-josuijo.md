@@ -14,6 +14,11 @@ scenes:
     place: yodobashi-josuijo
     zoom: 15
     caption: 戦後すぐと今。四角い池が並んでいた区画に、そのまま高層ビルが建っています。
+    point: 戦後すぐの浄水場の池が並んでいた区画に、今は高層ビルが建っている
+    highlights:
+      - place: yodobashi-josuijo
+        label: 淀橋浄水場の池（おおよその範囲）
+        note: 1965年まで浄水場。今は都庁や高層ビルが並ぶ
   - kind: timeline
     caption: 池からビルへ。
     items:

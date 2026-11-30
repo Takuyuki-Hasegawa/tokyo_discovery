@@ -1,6 +1,6 @@
 ---
 title: サンシャイン60は、巣鴨プリズンのあとに建った
-hook: 池袋のシンボル、サンシャイン60。その足もとには、戦後に戦犯が裁かれ処刑された拘置所がありました。
+hook: 池袋のシンボル、サンシャイン60。その足もとには、戦後に戦犯が収容され、処刑された拘置所がありました。
 genres: [歴史, 出来事, 街の変遷]
 era:
   label: 明治〜昭和
@@ -14,6 +14,14 @@ scenes:
     place: sunshine-city
     zoom: 16
     caption: 戦後すぐと今。塀で囲まれ、細長い建物が並んでいたのが拘置所。今はサンシャインシティと公園です。
+    point: 戦後すぐの拘置所の場所に、今はサンシャインシティと公園がある
+    highlights:
+      - place: sunshine-city
+        label: サンシャインシティ
+        note: 東京拘置所（巣鴨プリズン）の跡に1978年完成
+      - place: higashi-ikebukuro-park
+        label: 東池袋中央公園
+        note: 一角に「永久平和のために」の碑
   - kind: timeline
     caption: 拘置所 → 更地 → 超高層ビル。
     items:

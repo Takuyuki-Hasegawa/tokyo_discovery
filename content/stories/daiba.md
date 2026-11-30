@@ -14,6 +14,11 @@ scenes:
     place: daiba-3
     zoom: 15
     caption: 戦後すぐと今。海に浮かぶ四角い島が第三台場。今はまわりが埋め立てられ、陸とつながっています。
+    point: 第三台場は海に浮かぶ島だったが、今はまわりが埋め立てられ陸とつながっている
+    highlights:
+      - place: daiba-3
+        label: 第三台場（台場公園）
+        note: 1853年から幕府が築いた砲台の島。国の史跡
   - kind: timeline
     caption: 砲台から公園へ。
     items:

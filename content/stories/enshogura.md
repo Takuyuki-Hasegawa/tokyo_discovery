@@ -19,6 +19,14 @@ scenes:
     place: meiji-izumi-campus
     zoom: 16
     caption: 戦後すぐと今。墓地の形は、ほとんど変わっていません。
+    point: 墓地と大学のどちらも、もとは幕府の弾薬庫で、墓地の形は戦後から変わっていない
+    highlights:
+      - place: wadabori-byosho
+        label: 和田堀廟所（墓地）
+        note: 1930年に築地本願寺の墓地に。もとは陸軍の火薬庫
+      - place: meiji-izumi-campus
+        label: 明治大学 和泉キャンパス
+        note: ここも、もとは火薬庫の跡地
   - kind: timeline
     caption: 弾薬庫から、墓地と大学へ。
     items:

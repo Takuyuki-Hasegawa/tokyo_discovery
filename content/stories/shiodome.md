@@ -14,6 +14,11 @@ scenes:
     place: shiodome
     zoom: 16
     caption: 戦後すぐと今。線路が何本も並ぶ大きな貨物駅が、そのまま高層ビル街になりました。
+    point: 戦後すぐの大きな貨物駅の場所が、今の汐留の高層ビル街になった
+    highlights:
+      - place: shiodome
+        label: 汐留シオサイト
+        note: 1986年まで汐留貨物駅。その前は初代の新橋駅
   - kind: timeline
     caption: 始発駅 → 貨物駅 → ビル街。
     items:

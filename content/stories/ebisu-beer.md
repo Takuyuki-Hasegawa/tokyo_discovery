@@ -14,6 +14,11 @@ scenes:
     place: ebisu-garden-place
     zoom: 16
     caption: 戦後すぐと今。真ん中に並ぶ大きな建物がビール工場。今はガーデンプレイスのビルと広場です。
+    point: 戦後すぐのビール工場の場所が、今の恵比寿ガーデンプレイスになった
+    highlights:
+      - place: ebisu-garden-place
+        label: 恵比寿ガーデンプレイス
+        note: 1988年までヱビスビールの工場
   - kind: timeline
     caption: 原っぱ → ビール工場 → 街。
     items:
