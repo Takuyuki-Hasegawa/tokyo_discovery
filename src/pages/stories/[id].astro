@@ -36,7 +36,7 @@ const sourceTitle = (id: string) => d.sources.find((s) => s.id === id)?.title ??
     <p class="hook">{d.hook}</p>
 
     <div class="scenes">
-      {d.scenes.map((scene) => <Scene {scene} places={placeMap} sources={d.sources} />)}
+      {d.scenes.map((scene) => <Scene {scene} places={placeMap} />)}
     </div>
 
     <details class="more">

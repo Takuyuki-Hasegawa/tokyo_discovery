@@ -61,7 +61,7 @@
 | aerial | 国土地理院の空中写真。`layer`（`1945`／`1960s`／`1970s`／`now`）、`place`、`zoom`（14〜17）、`caption` |
 | compare | 昔と今の空中写真をつまみで見比べる。`before`・`after`・`place`・`zoom`・`caption` |
 | photo | 写真。`src`・`alt`・`credit`・`license`・`source_url`・`year`・`caption` |
-| ai | AI による想像図。`src`・`alt`・`year`・`caption`・`model`・`prompt`・`based_on`（もとにした出典の id、1つ以上） |
+| ai | AI による想像図。`src`・`alt`・`year`・`caption`・`model`・`based_on`（もとにしたものを短い文で、1つ以上）。`prompt` は任意（作り直す用、画面には出ない）。絵は `node scripts/gen-image.mjs <名前> "<指示文>"` で作る（Cloudflare Workers AI、無料枠） |
 | timeline | 年表。`items`（`year`・`text`）、`caption` |
 
 AI による想像図には、画面に「AI による想像図」と「実際の記録ではありません」を必ず出します。何をもとに描いたかも出します。

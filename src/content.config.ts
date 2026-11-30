@@ -87,7 +87,7 @@ const scene = z.discriminatedUnion('kind', [
     year: z.string().optional(),
     caption: z.string(),
   }),
-  // AI による想像図。実際の記録と取り違えないよう、もとにした資料と作り方を必ず残す
+  // AI による想像図。気軽に楽しむための絵。実際の記録と取り違えないよう、もとにしたものを短く必ず書く
   z.object({
     kind: z.literal('ai'),
     src: z.string(),
@@ -95,8 +95,8 @@ const scene = z.discriminatedUnion('kind', [
     year: z.string(),
     caption: z.string(),
     model: z.string(),
-    prompt: z.string(),
-    based_on: z.array(z.string()).min(1), // sources の id
+    prompt: z.string().optional(), // 作り直すときのために残す。画面には出さない
+    based_on: z.array(z.string()).min(1), // もとにしたもの（短い文。例：1939年の駅の写真）
   }),
   // 年表
   z.object({
@@ -132,18 +132,6 @@ const stories = defineCollection({
     })
     .superRefine((s, ctx) => {
       const ids = new Set(s.sources.map((x) => x.id));
-      s.scenes.forEach((sc, i) => {
-        if (sc.kind !== 'ai') return;
-        sc.based_on.forEach((id) => {
-          if (!ids.has(id)) {
-            ctx.addIssue({
-              code: 'custom',
-              path: ['scenes', i, 'based_on'],
-              message: `AI 想像図のもとにした出典 "${id}" が sources にありません`,
-            });
-          }
-        });
-      });
       s.claims.forEach((c, i) => {
         c.sources.forEach((id) => {
           if (!ids.has(id)) {
