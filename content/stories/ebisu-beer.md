@@ -19,6 +19,22 @@ scenes:
       - place: ebisu-garden-place
         label: 恵比寿ガーデンプレイス
         note: 1988年までヱビスビールの工場
+  - kind: photo
+    src: /images/commons/ebisu-label.jpg
+    alt: 赤い楕円の中に、恵比寿さまの絵と「恵比寿ビール」「日本麦酒醸造会社」の文字が入ったラベル
+    year: 明治
+    caption: 明治のころの「恵比寿ビール」のラベル。英語で、造った場所「MEGURO-MURA（目黒村）」と書かれています。
+    credit: 日本麦酒（早稲田大学図書館 所蔵）（Wikimedia Commons）
+    license: パブリックドメイン
+    source_url: https://commons.wikimedia.org/wiki/File:WUL-bunko10_08030_0034_%E6%81%B5%E6%AF%94%E5%AF%BF%E3%83%93%E3%83%BC%E3%83%AB.pdf
+  - kind: photo
+    src: /images/commons/yebisu-brewery-tokyo.jpg
+    alt: ガラス張りの部屋の中に、銅色のビールの仕込み釜が並んでいる
+    year: 2024年
+    caption: 今のガーデンプレイスの中にある「YEBISU BREWERY TOKYO」。ここでまたビールが造られています。
+    credit: 特急東海（Wikimedia Commons）
+    license: CC0
+    source_url: https://commons.wikimedia.org/wiki/File:YEBISU_BREWERY_TOKYO.jpg
   - kind: timeline
     caption: 原っぱ → ビール工場 → 街。
     items:

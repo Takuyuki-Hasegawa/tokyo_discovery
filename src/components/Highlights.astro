@@ -6,6 +6,7 @@ export interface ResolvedHighlight {
   label: string;
   note?: string;
   kind: 'area' | 'line';
+  tone?: 'place' | 'water';
   parts: [number, number][][];
 }
 interface Props {
@@ -28,7 +29,7 @@ const toPath = (part: [number, number][], close: boolean) =>
 {items.length > 0 && (
   <svg class="hl-layer" aria-hidden="true">
     {items.map((h, i) => (
-      <g class={`hl hl-${h.kind}`} data-i={i} data-label={h.label} data-note={h.note ?? ''}>
+      <g class={`hl hl-${h.kind} tone-${h.tone ?? 'place'}`} data-i={i} data-label={h.label} data-note={h.note ?? ''}>
         {h.parts.map((p) => (
           <>
             {h.kind === 'line' && <path class="hit" d={toPath(p, false)} />}
@@ -41,7 +42,9 @@ const toPath = (part: [number, number][], close: boolean) =>
 )}
 
 <style>
+  /* 拡大しても線の太さが変わらないよう、太さに --k（拡大の逆数。Compare が入れる）を掛ける */
   .hl-layer {
+    --k: 1;
     position: absolute;
     left: 50%;
     top: 50%;
@@ -53,15 +56,25 @@ const toPath = (part: [number, number][], close: boolean) =>
   .shape {
     fill: rgba(255, 196, 0, .12);
     stroke: #ffc400;
-    stroke-width: 2.5;
-    stroke-dasharray: 7 4;
+    stroke-width: calc(2.5px * var(--k));
+    stroke-dasharray: calc(7px * var(--k)) calc(4px * var(--k));
     stroke-linejoin: round;
+    stroke-linecap: round;
     filter: drop-shadow(0 0 1.5px rgba(0, 0, 0, .8));
     pointer-events: all;
-    transition: fill .15s, stroke-width .15s;
+    transition: fill .15s;
   }
-  .hl-line .shape { fill: none; stroke-width: 4; pointer-events: stroke; }
-  .hit { fill: none; stroke: transparent; stroke-width: 22; pointer-events: stroke; }
-  :global(.hl.on) .shape { fill: rgba(255, 196, 0, .3); stroke-width: 4; stroke-dasharray: none; }
-  :global(.hl-line.on) .shape { fill: none; stroke-width: 6; }
+  .hl-line .shape { fill: none; stroke-width: calc(4px * var(--k)); pointer-events: stroke; }
+  .hit { fill: none; stroke: transparent; stroke-width: calc(22px * var(--k)); pointer-events: stroke; }
+  /* 川・池・海だったところは青。白黒の写真でも水だったとわかるように。下の写真が透けて見える濃さにする */
+  .tone-water .shape {
+    fill: rgba(40, 150, 255, .22);
+    stroke: #3aa4ff;
+    stroke-dasharray: none;
+  }
+  .tone-water.hl-line .shape { fill: none; stroke-width: calc(5px * var(--k)); stroke-opacity: .6; filter: none; }
+  :global(.hl.on) .shape { fill: rgba(255, 196, 0, .3); stroke-width: calc(4px * var(--k)); stroke-dasharray: none; }
+  :global(.hl.on.tone-water) .shape { fill: rgba(40, 150, 255, .4); }
+  :global(.hl-line.on) .shape { fill: none; stroke-width: calc(6px * var(--k)); }
+  :global(.hl-line.on.tone-water) .shape { stroke-opacity: .85; }
 </style>

@@ -61,6 +61,7 @@ const sourceTitle = (id: string) => d.sources.find((s) => s.id === id)?.title ??
             <strong>{p.data.name}</strong>
             <span class="address">{p.data.address}</span>
             {p.data.precision === 'approximate' && <span class="badge">おおよその位置</span>}
+            <a class="gmap" href={`https://www.google.com/maps/search/?api=1&query=${p.data.lat},${p.data.lng}`} target="_blank" rel="noopener">Google マップで開く ↗</a>
           </li>
         ))}
       </ul>
@@ -71,6 +72,20 @@ const sourceTitle = (id: string) => d.sources.find((s) => s.id === id)?.title ??
       <section>
         <h2>訪れるときに</h2>
         <ul class="tips">{d.visit_tips.map((t) => <li>{t}</li>)}</ul>
+      </section>
+    )}
+
+    {d.links.length > 0 && (
+      <section>
+        <h2>写真・地図で見る</h2>
+        <ul class="links">
+          {d.links.map((l) => (
+            <li>
+              <a href={l.url} target="_blank" rel="noopener">{l.label} ↗</a>
+              {l.note && <span class="link-note">{l.note}</span>}
+            </li>
+          ))}
+        </ul>
       </section>
     )}
 
@@ -122,6 +137,10 @@ const sourceTitle = (id: string) => d.sources.find((s) => s.id === id)?.title ??
 </Base>
 
 <style>
+  .gmap { display: block; font-size: .85rem; margin-top: .15rem; }
+  .links { padding-left: 1.1rem; }
+  .links li { margin: .35rem 0; }
+  .link-note { display: block; font-size: .8rem; color: var(--muted); }
   article { padding-top: .5rem; }
   .meta { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0 0; }
   h1 { font-size: 1.5rem; margin: .6rem 0 1rem; }

@@ -22,6 +22,14 @@ scenes:
       - place: higashi-ikebukuro-park
         label: 東池袋中央公園
         note: 一角に「永久平和のために」の碑
+  - kind: photo
+    src: /images/commons/sugamo-gate-1952.jpg
+    alt: 「DRIVE CAREFULLY」と英語で書かれたアーチのある門と、門の前に立つ人たち
+    year: 1952年
+    caption: 巣鴨プリズンの門。英語の看板が掛かっています。
+    credit: 作者不明（Wikimedia Commons）
+    license: パブリックドメイン
+    source_url: https://commons.wikimedia.org/wiki/File:Gate_of_Sugamo_Prison.JPG
   - kind: timeline
     caption: 拘置所 → 更地 → 超高層ビル。
     items:

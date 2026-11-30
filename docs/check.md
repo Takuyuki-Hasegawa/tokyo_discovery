@@ -42,3 +42,13 @@
 
 | 番号 | きまり | もとになった意見 | 引っかかった発見（件数） |
 |---|---|---|---|
+| M1 | 比較は、つまみをつかんで左右に動かせる。拡大して、元の大きさに戻せる | 「つまみを持って動かしても、動かないか少ししか動かない」「拡大して元に戻せればいい」（意見メモ #1・#2・#8・#9） | 全件。比較の部品を直したので、全部まとめて解決（20） |
+| M2 | 白黒の昔の写真で見分けにくいもの（川・池・海・家並み）は、色の線や塗りで示す。水だったところは青（`tone: water`） | 「白黒なのでどこが川かわからない」「家があるのかわからない」（#3・#8） | cat-street、yodobashi-josuijo、haneda-otorii、sanjukkenbori（4） |
+| M3 | 本文で「〜だった」「名前の由来は〜」「今も残る」と言うものには、それを見せる写真を付ける。昔の写真がなければ今の写真でよい | 「砲台の写真がほしい」「4本分の幅が写真からわからない」「ビール工場だった証拠がほしい」「当時の建物の写真」「昔の駅の写真」（#4・#5・#6・#9・#11） | daiba、daini-yamanote、ebisu-beer、hikarigaoka、shiodome、haneda-otorii、washington-heights、sugamo-prison、komazawa-golf、yodobashi-josuijo、takanawa-chikutei、nihonbashi-sky、tachikawa-airfield、enshogura、tsukishima、yumenoshima、shinobazu-tanbo、cat-street、sanjukkenbori（19） |
+| M4 | 写真を載せられないときは、写真のある記事や Google マップへのリンクで代える（`links`）。場所には Google マップのリンクを自動で付ける | 「Google マップのリンクでいい」「史跡の写真がある記事につなげてもいい」（#7・#10） | haneda-otorii、hikarigaoka（2） |
+| M5 | 今も残っているもの（鳥居・碑・史跡）は、「今もある」ことと「どこで見られるか」をはっきり書く | 「大鳥居は今もあるの？その情報が抜けている」（#7・#10） | haneda-otorii、hikarigaoka、takanawa-chikutei（3） |
+
+写真を使うときの注意：
+
+- 使ってよい条件の写真（CC ライセンス・パブリックドメイン）だけを使い、撮った人・条件・もとのページを書く。Google マップなどの写真は載せず、リンクにする
+- 写真の説明文には、出典か写真のもとのページに書いてあることだけを書く（A8 と同じ）

@@ -15,6 +15,14 @@ scenes:
     zoom: 15
     caption: 戦後すぐと今。このあたりの線路の下から、2019年に海の上の土手（高輪築堤）の石垣が見つかりました。
     point: 海の上の土手（高輪築堤）は、今の線路のあたりの地下に埋まっていた
+  - kind: photo
+    src: /images/commons/takanawa-print.jpg
+    alt: 海の中の石垣の土手の上を走る蒸気機関車と、手前の道を行く人力車や馬に乗った人を描いた錦絵
+    year: 明治のはじめ
+    caption: 当時の錦絵。海の中の土手の上を、蒸気機関車が走っています。
+    credit: 作者不明（国立国会図書館 所蔵）（Wikimedia Commons）
+    license: パブリックドメイン
+    source_url: https://commons.wikimedia.org/wiki/File:NDL_Takanawa_Embankment_print.jpg
   - kind: timeline
     caption: 海の上の線路が、150年後に出てきた。
     items:

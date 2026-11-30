@@ -71,6 +71,8 @@ const highlight = z.object({
   place: reference('places'), // 輪郭（outline）を持つ場所
   label: z.string(),
   note: z.string().optional(),
+  // water：川・池・海だったところ。白黒の写真で見分けにくいので、青で描く
+  tone: z.enum(['place', 'water']).default('place'),
 });
 const scene = z.discriminatedUnion('kind', [
   // 空中写真（国土地理院）。場所の座標を中心に切り出す
@@ -137,6 +139,10 @@ const stories = defineCollection({
       places: z.array(reference('places')).min(1),
       scenes: z.array(scene).min(1),
       visit_tips: z.array(z.string()).default([]),
+      // 写真を載せられないときに代わりに置くリンク（写真のある記事・Google マップなど）
+      links: z
+        .array(z.object({ label: z.string(), url: z.url(), note: z.string().optional() }))
+        .default([]),
       claims: z.array(claim).min(1),
       sources: z.array(source).min(1),
       related: z.array(reference('stories')).default([]),

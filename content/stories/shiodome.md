@@ -19,6 +19,22 @@ scenes:
       - place: shiodome
         label: 汐留シオサイト
         note: 1986年まで汐留貨物駅。その前は初代の新橋駅
+  - kind: photo
+    src: /images/commons/shimbashi-1899.jpg
+    alt: 明治時代の石造りの駅舎と、その前の広場を行き交う人
+    year: 1899年ごろ
+    caption: 開業当時の「新橋駅」の駅舎（汐留）。今、跡地に復元されているのはこの駅舎です。
+    credit: James Stafford Ransome（Wikimedia Commons）
+    license: パブリックドメイン
+    source_url: https://commons.wikimedia.org/wiki/File:Shimbashi_Station_1899.jpg
+  - kind: photo
+    src: /images/commons/shiodome-1975.jpg
+    alt: 貨物駅の構内に置かれた、大きな鉄道コンテナ
+    year: 1975年
+    caption: 貨物駅だったころの汐留。鉄道で運ばれてきたコンテナが並んでいました。
+    credit: Gazouya-japan（Wikimedia Commons）
+    license: CC BY-SA 4.0
+    source_url: https://commons.wikimedia.org/wiki/File:UC5-53_%E3%80%90%E4%B8%B8%E9%81%8B%E3%80%91.jpg
   - kind: timeline
     caption: 始発駅 → 貨物駅 → ビル街。
     items:

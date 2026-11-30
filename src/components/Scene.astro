@@ -18,7 +18,7 @@ const highlights =
   'highlights' in scene
     ? scene.highlights.map((h) => {
         const o = places.get(h.place.id)!.data.outline!;
-        return { label: h.label, note: h.note, kind: o.kind, parts: o.parts };
+        return { label: h.label, note: h.note, kind: o.kind, parts: o.parts, tone: h.tone };
       })
     : [];
 ---

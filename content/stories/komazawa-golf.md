@@ -19,6 +19,14 @@ scenes:
       - place: komazawa-park
         label: 駒沢オリンピック公園
         note: 1914年に日本人が初めて作ったゴルフ場の跡
+  - kind: photo
+    src: /images/commons/komazawa-golf-1930s.jpg
+    alt: 林に囲まれた広い芝生に、砂のくぼみ（バンカー）が点々とあるゴルフ場
+    year: 1930年代
+    caption: 1930年代の駒沢のゴルフ場。今の公園の場所に、広い芝生のコースが広がっていました。
+    credit: 作者不明（Wikimedia Commons）
+    license: パブリックドメイン
+    source_url: https://commons.wikimedia.org/wiki/File:Komazawa_Golf_Club_in_1930s.jpg
   - kind: timeline
     caption: ゴルフ場 → 畑 → 運動場 → 五輪会場。
     items:

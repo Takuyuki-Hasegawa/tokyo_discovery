@@ -19,6 +19,14 @@ scenes:
       - place: daiba-3
         label: 第三台場（台場公園）
         note: 1853年から幕府が築いた砲台の島。国の史跡
+  - kind: photo
+    src: /images/commons/daiba-houdai.jpg
+    alt: 芝生の上に、石でできた大砲の台の跡が並んでいる
+    year: 今
+    caption: 第三台場（台場公園）に残る砲台の跡。ここに大砲が置かれていました。
+    credit: Sug（Wikimedia Commons）
+    license: CC BY-SA 3.0
+    source_url: https://commons.wikimedia.org/wiki/File:Daisan_daiba_houdai.JPG
   - kind: timeline
     caption: 砲台から公園へ。
     items:
@@ -33,6 +41,10 @@ scenes:
 visit_tips:
   - 第三台場（台場公園）は歩いて渡れます。石垣の土手に囲まれたくぼ地に、陣屋や弾薬庫の跡が残っています。
   - 第六台場は上陸できません。レインボーブリッジやゆりかもめから眺められます。
+links:
+  - label: 写真今昔物語 第7話 第三台場（港区）
+    url: https://www.city.minato.tokyo.jp/kouhou/kuse/koho/konjaku/konjaku07.html
+    note: 昔と今の第三台場の写真
 claims:
   - text: 1853年のペリー来航を受け、江戸幕府は品川沖に台場（砲台）を築き始め、7つに着手した。
     type: fact

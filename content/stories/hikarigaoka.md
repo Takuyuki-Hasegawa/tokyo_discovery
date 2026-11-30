@@ -19,6 +19,22 @@ scenes:
       - place: hikarigaoka
         label: 光が丘
         note: 1943年に陸軍の成増飛行場。戦後は米軍住宅グラントハイツ
+  - kind: photo
+    src: /images/commons/narimasu-1944.jpg
+    alt: 畑と林の中に、白く細長い滑走路が一本通っている空中写真
+    year: 1944年
+    caption: 1944年の成増飛行場。畑の中に、白い滑走路が一本延びています。
+    credit: 国土地理院（Wikimedia Commons）
+    license: CC BY 4.0
+    source_url: https://commons.wikimedia.org/wiki/File:Narimasu_airfield_aerial_photograph_1944.jpg
+  - kind: photo
+    src: /images/commons/grant-heights-school-1951.jpg
+    alt: 教室で、アメリカ人の生徒たちが机に向かって絵を描いている
+    year: 1951年
+    caption: グラントハイツの中にあった学校の美術の授業。アメリカ軍の家族が、ここで暮らしていました。
+    credit: Leonora (Ellie) Enking（Wikimedia Commons）
+    license: CC BY-SA 2.0
+    source_url: https://commons.wikimedia.org/wiki/File:Bill_Enking_at_Grant_Heights%27_School,_Tokyo_(1951_by_Bill_Enking).jpg
   - kind: timeline
     caption: 畑 → 飛行場 → 米軍の住宅 → 団地と公園。
     items:
@@ -32,6 +48,10 @@ scenes:
         text: 光が丘公園が開園
 visit_tips:
   - 光が丘公園の広い芝生や、まっすぐ延びる道に、飛行場だったころの土地の広さを感じられます。
+links:
+  - label: 陸軍の飛行場から、新しい街へ（このまちアーカイブス）
+    url: https://smtrc.jp/town-archives/city/shakujii/p06.html
+    note: 飛行場の掩体壕（戦闘機を守る格納施設）の跡や、グラントハイツの全景・街の中の写真が見られます
 claims:
   - text: 今の光が丘団地のあたりは肥えた農地だったが、1943年12月に陸軍の成増飛行場が完成した。1942年から測量が始まり、工事はわずか4か月で終わった。
     type: fact

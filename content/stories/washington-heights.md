@@ -19,6 +19,14 @@ scenes:
       - place: yoyogi-park
         label: 代々木公園
         note: 戦後は米軍住宅「ワシントンハイツ」、1964年は選手村
+  - kind: photo
+    src: /images/commons/washington-heights-1954.jpg
+    alt: 空から見た住宅街。曲がった道に沿って、同じ形の家がずらりと並んでいる
+    year: 1954年
+    caption: 空から見たワシントンハイツ。アメリカ軍の家族の家が、びっしり並んでいました。
+    credit: 作者不明（Wikimedia Commons）
+    license: パブリックドメイン
+    source_url: https://commons.wikimedia.org/wiki/File:Aeral_view_of_Washington_Heights_(Tokyo).jpg
   - kind: timeline
     caption: 練兵場 → 米軍の住宅 → 選手村 → 公園。
     items:

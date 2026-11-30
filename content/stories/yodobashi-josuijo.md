@@ -19,6 +19,15 @@ scenes:
       - place: yodobashi-josuijo
         label: 淀橋浄水場の池（おおよその範囲）
         note: 1965年まで浄水場。今は都庁や高層ビルが並ぶ
+        tone: water
+  - kind: photo
+    src: /images/commons/shinjuku-1960.jpg
+    alt: 高いところから見た新宿の街。手前に、四角く区切られた大きな池が並んでいる
+    year: 1960年ごろ
+    caption: 1960年ごろの新宿。手前に並ぶ四角い池が淀橋浄水場です。
+    credit: 作者不明（Wikimedia Commons）
+    license: パブリックドメイン
+    source_url: https://commons.wikimedia.org/wiki/File:View_of_Shinjuku_circa_1960.jpg
   - kind: timeline
     caption: 池からビルへ。
     items:

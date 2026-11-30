@@ -13,12 +13,13 @@ scenes:
     after: now
     place: cat-street
     zoom: 17
-    caption: 戦後すぐと今。川だった線が、今は細い通りになっています。
+    caption: 戦後すぐと今。青い線が、川が流れていたところ。今はそのまま細い通り（キャットストリート）になっています。
     point: 今のキャットストリートは、戦後すぐの写真で川が流れていた線と重なる
     highlights:
       - place: cat-street
-        label: キャットストリート
-        note: 1962〜63年に、渋谷川（穏田川）にふたをしてできた道
+        label: 渋谷川（穏田川）が流れていたところ
+        note: 1962〜63年に川にふたをして、今はキャットストリートに
+        tone: water
   - kind: timeline
     caption: 川から通りへ。
     items:
