@@ -24,6 +24,38 @@ scenes:
         text: 井の頭線（帝都電鉄）の駅ができる
       - year: 1935年
         text: ふたつの駅をまとめて「明大前」に
+  - kind: photo
+    src: /images/meiji/HI00000533.jpg
+    alt: 木造の駅舎の壁に掛けられた、右から左へ「前大明」と書かれた駅名板
+    year: 1930年ごろ
+    caption: 昭和のはじめの駅名板。文字は右から左へ「明大前」。隣の駅は下高井戸と代田橋です。
+    credit: 明治大学（明治大学史資料センター所蔵）
+    license: CC BY
+    source_url: https://m-archives.meiji.jp/Content/Detail/HI00000533
+  - kind: photo
+    src: /images/meiji/HI00000536.jpg
+    alt: 「明大前駅」の大きな看板が立つ木造の駅舎。京王線の行き先の案内が掛かっている
+    year: 1939年ごろ
+    caption: 1939年ごろの駅舎。「明大前駅」の看板の奥に、多摩御陵や高尾山への案内が見えます。
+    credit: 明治大学（明治大学史資料センター所蔵）
+    license: CC BY
+    source_url: https://m-archives.meiji.jp/Content/Detail/HI00000536
+  - kind: photo
+    src: /images/meiji/HI00000543.jpg
+    alt: 瓦屋根の駅舎の前を、人が行き交っている
+    year: 1950年代
+    caption: 1950年代の駅舎。
+    credit: 明治大学（明治大学史資料センター所蔵）
+    license: CC BY
+    source_url: https://m-archives.meiji.jp/Content/Detail/HI00000543
+  - kind: photo
+    src: /images/meiji/HI00000566.jpg
+    alt: 線路沿いの細い道に、菓子店や割烹の看板が並び、買い物客が歩いている
+    year: 1970年代
+    caption: 1970年代の駅のまわり。線路沿いの細い道に、お店がぎっしり並んでいます。
+    credit: 明治大学（明治大学史資料センター所蔵）
+    license: CC BY
+    source_url: https://m-archives.meiji.jp/Content/Detail/HI00000566
   - kind: aerial
     layer: '1945'
     place: meiji-izumi-campus
