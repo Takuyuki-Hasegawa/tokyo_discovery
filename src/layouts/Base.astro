@@ -5,11 +5,12 @@ interface Props {
   title?: string;
   description?: string;
   tab?: 'today' | 'map' | 'list';
+  full?: boolean; // 地図など、画面いっぱいに使うページ
 }
-const { title, description = 'いつもの街に、知らなかった面白さを。', tab } = Astro.props;
-// 地図のタブは作業6で足す
+const { title, description = 'いつもの街に、知らなかった面白さを。', tab, full = false } = Astro.props;
 const tabs = [
   { id: 'today', label: '今日', href: url('/') },
+  { id: 'map', label: '地図', href: url('/map/') },
   { id: 'list', label: '一覧', href: url('/stories/') },
 ] as const;
 const pageTitle = title ? `${title}｜東京の発見` : '東京の発見';
@@ -28,7 +29,7 @@ const pageTitle = title ? `${title}｜東京の発見` : '東京の発見';
     <header class="site-header">
       <a href={url('/')} class="site-name">東京の発見</a>
     </header>
-    <main>
+    <main class={full ? 'full' : ''}>
       <slot />
     </main>
     <nav class="tabs" aria-label="メニュー">
@@ -63,6 +64,7 @@ const pageTitle = title ? `${title}｜東京の発見` : '東京の発見';
     line-height: 1.8;
   }
   main { max-width: 36rem; margin: 0 auto; padding: 0 1.25rem 5rem; }
+  main.full { max-width: none; padding: 0; }
   a { color: var(--accent); }
   h1, h2, h3 { line-height: 1.45; }
   .site-header {

@@ -1,0 +1,136 @@
+---
+// 地図から発見する。ピンを押すと短い紹介が出て、詳細へ進める。
+import Base from '../layouts/Base.astro';
+import { getPlaces, getVisibleStories } from '../lib/content';
+import { url } from '../lib/url';
+
+const stories = await getVisibleStories();
+const places = await getPlaces();
+
+// 場所ごとに、その場所に関係する発見をまとめる（1つの場所に複数の発見がありうる）
+const byPlace = new Map<string, { name: string; lat: number; lng: number; approximate: boolean; stories: { title: string; hook: string; href: string; review: boolean }[] }>();
+for (const s of stories) {
+  for (const ref of s.data.places) {
+    const p = places.get(ref.id)!;
+    if (!byPlace.has(p.id)) {
+      byPlace.set(p.id, {
+        name: p.data.name,
+        lat: p.data.lat,
+        lng: p.data.lng,
+        approximate: p.data.precision === 'approximate',
+        stories: [],
+      });
+    }
+    byPlace.get(p.id)!.stories.push({
+      title: s.data.title,
+      hook: s.data.hook,
+      href: url(`/stories/${s.id}/`),
+      review: s.data.status === 'review',
+    });
+  }
+}
+const points = [...byPlace.values()];
+---
+
+<Base title="地図" tab="map" full>
+  <div class="wrap">
+    <discovery-map data-points={JSON.stringify(points)}></discovery-map>
+    <button type="button" class="locate" id="locate">現在地</button>
+  </div>
+</Base>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  type StoryLink = { title: string; hook: string; href: string; review: boolean };
+  type Point = { name: string; lat: number; lng: number; approximate: boolean; stories: StoryLink[] };
+
+  const gsi = (id: string, ext: string, maxNativeZoom: number) =>
+    L.tileLayer(`https://cyberjapandata.gsi.go.jp/xyz/${id}/{z}/{x}/{y}.${ext}`, {
+      attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">国土地理院</a>',
+      maxNativeZoom,
+      maxZoom: 18,
+    });
+
+  const esc = (s: string) =>
+    s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
+
+  class DiscoveryMap extends HTMLElement {
+    connectedCallback() {
+      const points: Point[] = JSON.parse(this.dataset.points ?? '[]');
+      const base = {
+        '地図': gsi('pale', 'png', 18),
+        '今の写真': gsi('seamlessphoto', 'jpg', 18),
+        '戦後すぐ（1945〜50）': gsi('ort_USA10', 'png', 17),
+        '土地の高さ': gsi('relief', 'png', 15),
+      };
+      const map = L.map(this, { layers: [base['地図']], zoomControl: false });
+      L.control.zoom({ position: 'topright' }).addTo(map);
+      L.control.layers(base, undefined, { position: 'topleft', collapsed: false }).addTo(map);
+
+      const bounds: [number, number][] = [];
+      for (const p of points) {
+        const ll: [number, number] = [p.lat, p.lng];
+        bounds.push(ll);
+        const html =
+          `<div class="pop">` +
+          p.stories
+            .map(
+              (s) =>
+                `<a href="${s.href}" class="pop-story"><strong>${esc(s.title)}</strong>` +
+                `<span>${esc(s.hook)}</span>${s.review ? '<em>確認中</em>' : ''}</a>`,
+            )
+            .join('') +
+          `<small>${esc(p.name)}${p.approximate ? '（おおよその位置）' : ''}</small></div>`;
+        const marker = p.approximate
+          ? L.circle(ll, { radius: 50, color: '#8a4b2a', weight: 2, fillOpacity: 0.2 })
+          : L.circleMarker(ll, { radius: 10, color: '#fff', weight: 3, fillColor: '#8a4b2a', fillOpacity: 1 });
+        marker.addTo(map).bindPopup(html, { maxWidth: 260 });
+      }
+      // 国土地理院の地図は 16 以上に寄ると地名がとても大きく描かれるので、最初は 15 で見せる
+      if (bounds.length) map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
+      else map.setView([35.6812, 139.7671], 12);
+
+      // 現在地は、ボタンを押したときだけ聞く
+      const you = L.circleMarker([0, 0], { radius: 7, color: '#fff', weight: 2, fillColor: '#2a6fdb', fillOpacity: 1 });
+      document.getElementById('locate')?.addEventListener('click', () => {
+        map.locate({ setView: true, maxZoom: 16 });
+      });
+      map.on('locationfound', (e) => you.setLatLng(e.latlng).addTo(map));
+      map.on('locationerror', () => {
+        const b = document.getElementById('locate');
+        if (b) b.textContent = '現在地を取得できませんでした';
+      });
+    }
+  }
+  customElements.define('discovery-map', DiscoveryMap);
+</script>
+
+<style>
+  .wrap {
+    position: relative;
+    height: calc(100dvh - 3.2rem - 3.2rem - env(safe-area-inset-bottom));
+  }
+  discovery-map { display: block; height: 100%; width: 100%; z-index: 0; }
+  .locate {
+    position: absolute;
+    right: 10px;
+    bottom: 14px;
+    z-index: 500;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--text);
+    font-weight: 700;
+    border-radius: 999px;
+    padding: .55rem 1rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .2);
+  }
+  :global(.pop) { display: grid; gap: .6rem; font-family: inherit; }
+  :global(.pop-story) { display: grid; gap: .15rem; color: var(--text) !important; text-decoration: none; }
+  :global(.pop-story strong) { font-size: .95rem; line-height: 1.45; color: var(--accent); }
+  :global(.pop-story span) { font-size: .82rem; line-height: 1.55; color: var(--text); }
+  :global(.pop-story em) { font-style: normal; font-size: .72rem; color: var(--review); }
+  :global(.pop small) { color: var(--muted); font-size: .72rem; }
+  :global(.leaflet-control-layers) { font-size: .8rem; }
+</style>

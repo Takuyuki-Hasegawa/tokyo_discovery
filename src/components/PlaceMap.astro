@@ -46,9 +46,9 @@ const points = places.map((p) => ({
             .bindPopup(p.name);
         }
       }
-      // 寄りすぎると地図の文字が大きくなり周りが見えないので 16 まで
-      if (bounds.length === 1) map.setView(bounds[0], 16);
-      else map.fitBounds(bounds, { padding: [40, 40], maxZoom: 16 });
+      // 国土地理院の地図は 16 以上に寄ると地名がとても大きく描かれるので、最初は 15 で見せる
+      if (bounds.length === 1) map.setView(bounds[0], 15);
+      else map.fitBounds(bounds, { padding: [40, 40], maxZoom: 15 });
     }
   }
   customElements.define('place-map', PlaceMap);
