@@ -84,7 +84,7 @@ const points = [...byPlace.values()];
             .join('') +
           `<small>${esc(p.name)}${p.approximate ? '（おおよその位置）' : ''}</small></div>`;
         const marker = p.approximate
-          ? L.circle(ll, { radius: 50, color: '#8a4b2a', weight: 2, fillOpacity: 0.2 })
+          ? L.circleMarker(ll, { radius: 11, color: '#8a4b2a', weight: 3, dashArray: '4 3', fillColor: '#fff', fillOpacity: 0.85 })
           : L.circleMarker(ll, { radius: 10, color: '#fff', weight: 3, fillColor: '#8a4b2a', fillOpacity: 1 });
         marker.addTo(map).bindPopup(html, { maxWidth: 260 });
       }

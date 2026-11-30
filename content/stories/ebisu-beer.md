@@ -1,0 +1,66 @@
+---
+title: 恵比寿ガーデンプレイスは、ビール工場だった
+hook: おしゃれな複合施設、恵比寿ガーデンプレイス。ここで約100年、ヱビスビールが造られていました。
+genres: [街の変遷, 歴史, 文化]
+era:
+  label: 明治〜平成
+  from: 1890
+  to: 1994
+places: [ebisu-garden-place]
+scenes:
+  - kind: compare
+    before: '1945'
+    after: now
+    place: ebisu-garden-place
+    zoom: 16
+    caption: 戦後すぐと今。真ん中に並ぶ大きな建物がビール工場。今はガーデンプレイスのビルと広場です。
+  - kind: timeline
+    caption: 原っぱ → ビール工場 → 街。
+    items:
+      - year: 1890年
+        text: ヱビスビールが誕生
+      - year: 1988年
+        text: 工場が移り、ビール造りが終わる
+      - year: 1994年
+        text: 跡地に恵比寿ガーデンプレイスが開業
+      - year: 最近
+        text: 35年ぶりに、ここでビール造りが再開
+visit_tips:
+  - 恵比寿駅の東口前の商店会には、ビールの形をした街灯が並んでいます。
+  - ガーデンプレイスの中に、工場時代に使われていた設備の一部が展示されています。
+claims:
+  - text: 何もない原っぱのような土地に醸造所が建てられ、1890年2月25日にヱビスビールが誕生した。
+    type: fact
+    sources: [cotrip-ebisu]
+  - text: 1988年に工場が移り、約100年のビール造りに幕を下ろした。跡地には恵比寿ガーデンプレイスが建ち、35年ぶりにここでビール造りが再開された。
+    type: fact
+    sources: [cotrip-ebisu]
+  - text: 恵比寿ガーデンプレイスは1994年10月に開業した。
+    type: fact
+    sources: [shashi-sapporo]
+  - text: 工場が移った年を1986年とする資料もある。
+    type: unverified
+    sources: [shashi-sapporo]
+sources:
+  - id: cotrip-ebisu
+    title: 恵比寿にヱビスの体験拠点「YEBISU BREWERY TOKYO」がオープン。発祥の地で作られたビールを堪能
+    publisher: ことりっぷ
+    url: https://co-trip.jp/article/651626
+    accessed: 2026-11-30
+  - id: shashi-sapporo
+    title: サッポロビールの決断 恵比寿ガーデンプレイス（1994）
+    publisher: The Shashi
+    url: https://the-shashi.com/tse/2501/decisions/ebisu-garden-place-1994/
+    accessed: 2026-11-30
+related: []
+status: review
+author: Takuyuki Hasegawa（AI で下調べ）
+created: 2026-11-30
+updated: 2026-11-30
+---
+
+恵比寿ガーデンプレイスのあたりは、約130年前、何もない原っぱのような土地でした。そこにビールの醸造所が建てられ、1890年に**ヱビスビール**が生まれます。
+
+工場は約100年、ここでビールを造り続けました。1988年に工場が移ると、跡地は売られずに再開発され、1994年に恵比寿ガーデンプレイスが開業します。
+
+最近、35年ぶりにここでビール造りが再開されました。

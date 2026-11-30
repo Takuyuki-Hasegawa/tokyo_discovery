@@ -1,5 +1,5 @@
 ---
-// 一覧や今日の発見に出す絵。写真か AI 想像図があればそれ、なければ戦後すぐの空中写真。
+// 一覧や今日の発見に出す絵。写真か AI 想像図があればそれ、なければ最初の比較の「昔」の空中写真。
 import Aerial from './Aerial.astro';
 import type { Place, Story } from '../lib/content';
 import { url } from '../lib/url';
@@ -10,7 +10,11 @@ interface Props {
 }
 const { story, places } = Astro.props;
 const pic = story.data.scenes.find((s) => s.kind === 'photo' || s.kind === 'ai');
-const place = places.get(story.data.places[0].id)!;
+const compare = story.data.scenes.find((s) => s.kind === 'compare');
+// 比較があれば、その場所・年・寄せ方に合わせる（写真のない年を表紙にしないため）
+const place = places.get(compare && compare.kind === 'compare' ? compare.place.id : story.data.places[0].id)!;
+const layer = compare && compare.kind === 'compare' ? compare.before : '1945';
+const zoom = compare && compare.kind === 'compare' ? compare.zoom : 16;
 ---
 
 <div class="thumb">
@@ -23,9 +27,10 @@ const place = places.get(story.data.places[0].id)!;
     <Aerial
       lat={place.data.lat}
       lng={place.data.lng}
-      layer="1945"
-      zoom={16}
+      {layer}
+      {zoom}
       approximate={place.data.precision === 'approximate'}
+      marker={false}
     />
   )}
 </div>
