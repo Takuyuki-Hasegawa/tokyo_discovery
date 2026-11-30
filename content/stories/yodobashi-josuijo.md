@@ -40,6 +40,10 @@ scenes:
 visit_tips:
   - 高層ビルの多くは、まわりの道路より一段低いところから建っています。浄水場の池の底の高さです。
   - 新宿住友ビルの三角広場に、浄水場で使われていた大きな弁（バルブ）が残っています。
+links:
+  - label: 浄水場の弁（バルブ）：新宿住友ビル 三角広場（Google マップ）
+    url: https://www.google.com/maps/search/?api=1&query=%E6%96%B0%E5%AE%BF%E4%BD%8F%E5%8F%8B%E3%83%93%E3%83%AB%20%E4%B8%89%E8%A7%92%E5%BA%83%E5%A0%B4
+    note: 今も残っている
 claims:
   - text: 淀橋浄水場の広さはおよそ34万平方メートルで、今の新宿新都心地区のほぼ全体にあたる。
     type: fact

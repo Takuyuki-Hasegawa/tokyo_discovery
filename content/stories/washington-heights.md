@@ -42,6 +42,10 @@ scenes:
         text: 代々木公園として開園
 visit_tips:
   - 公園の中に、オランダの選手が泊まった宿舎が1棟だけ「オリンピック記念宿舎」として残っています。
+links:
+  - label: オリンピック記念宿舎（Google マップ）
+    url: https://www.google.com/maps/search/?api=1&query=%E4%BB%A3%E3%80%85%E6%9C%A8%E5%85%AC%E5%9C%92%20%E3%82%AA%E3%83%AA%E3%83%B3%E3%83%94%E3%83%83%E3%82%AF%E8%A8%98%E5%BF%B5%E5%AE%BF%E8%88%8E
+    note: 選手村の宿舎が1棟だけ今も残っている
 claims:
   - text: 1909年に陸軍の代々木練兵場が置かれ、1910年にここで徳川好敏大尉が日本で初めて飛行機の飛行に成功した。
     type: fact
