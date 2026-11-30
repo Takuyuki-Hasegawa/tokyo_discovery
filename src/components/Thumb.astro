@@ -1,0 +1,47 @@
+---
+// 一覧や今日の発見に出す絵。写真か AI 想像図があればそれ、なければ戦後すぐの空中写真。
+import Aerial from './Aerial.astro';
+import type { Place, Story } from '../lib/content';
+import { url } from '../lib/url';
+
+interface Props {
+  story: Story;
+  places: Map<string, Place>;
+}
+const { story, places } = Astro.props;
+const pic = story.data.scenes.find((s) => s.kind === 'photo' || s.kind === 'ai');
+const place = places.get(story.data.places[0].id)!;
+---
+
+<div class="thumb">
+  {pic && (pic.kind === 'photo' || pic.kind === 'ai') ? (
+    <>
+      <img src={url(pic.src)} alt={pic.alt} loading="lazy" />
+      {pic.kind === 'ai' && <span class="ai-label">AI による想像図</span>}
+    </>
+  ) : (
+    <Aerial
+      lat={place.data.lat}
+      lng={place.data.lng}
+      layer="1945"
+      zoom={16}
+      approximate={place.data.precision === 'approximate'}
+    />
+  )}
+</div>
+
+<style>
+  .thumb { position: relative; overflow: hidden; }
+  .thumb img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .ai-label {
+    position: absolute;
+    right: .6rem;
+    bottom: .6rem;
+    font-size: .75rem;
+    font-weight: 700;
+    color: #fff;
+    background: #6b3fa0;
+    padding: .1rem .6rem;
+    border-radius: 999px;
+  }
+</style>

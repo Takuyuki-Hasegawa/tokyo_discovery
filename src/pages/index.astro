@@ -1,38 +1,95 @@
 ---
-// 仮のトップ。作業5で「今日の発見」に置き換える。
+// 今日の発見。サイトはビルドしたときにしか作られないので、
+// どれを出すかは見る人のスマホで日付（日本時間）から決める。運営者の毎日の作業は要らない。
 import Base from '../layouts/Base.astro';
-import { getVisibleStories } from '../lib/content';
+import Thumb from '../components/Thumb.astro';
+import { getPlaces, getVisibleStories } from '../lib/content';
 import { url } from '../lib/url';
 
 const stories = await getVisibleStories();
+const places = await getPlaces();
+const toYmd = (d: Date) => d.toISOString().slice(0, 10);
 ---
 
-<Base>
-  <p class="lead">いつもの街に、知らなかった面白さを。</p>
-  <ul class="list">
-    {stories.map((s) => (
-      <li>
-        <a href={url(`/stories/${s.id}/`)}>
-          <strong>{s.data.title}</strong>
-          <span>{s.data.hook}</span>
-        </a>
-      </li>
-    ))}
-  </ul>
+<Base tab="today">
+  <p class="date" id="today-date">今日の発見</p>
+
+  <div id="today">
+    {stories.map((story, i) => {
+      const d = story.data;
+      const area = places.get(d.places[0].id)!.data.area;
+      return (
+        <article
+          class="today"
+          data-id={story.id}
+          data-feature={d.feature_date ? toYmd(d.feature_date) : ''}
+          hidden={i !== 0}
+        >
+          <a href={url(`/stories/${story.id}/`)} class="hero">
+            <Thumb {story} {places} />
+          </a>
+          <p class="meta">
+            {area}・{d.genres.join('・')}
+            {d.status === 'review' && <span class="badge review">確認中</span>}
+          </p>
+          <h1>{d.title}</h1>
+          <p class="hook">{d.hook}</p>
+          <a class="go" href={url(`/stories/${story.id}/`)}>昔と今を見比べる →</a>
+        </article>
+      );
+    })}
+  </div>
+
+  <p class="more"><a href={url('/stories/')}>ほかの発見も見る（{stories.length}件）</a></p>
 </Base>
 
-<style>
-  .lead { color: var(--muted); margin: .5rem 0 1.5rem; }
-  .list { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; }
-  .list a {
-    display: grid;
-    gap: .3rem;
-    padding: 1rem 1.1rem;
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    color: var(--text);
-    text-decoration: none;
+<script>
+  const DAY = 86400000;
+  // 日本時間の「今日」
+  const jst = new Date(Date.now() + 9 * 3600000);
+  const ymd = jst.toISOString().slice(0, 10);
+  const dayIndex = Math.floor(jst.getTime() / DAY);
+
+  const cards = [...document.querySelectorAll<HTMLElement>('#today .today')];
+  if (cards.length) {
+    // 日付が指定された発見があればそれ、なければ日ごとに順番に回す
+    const pick = cards.find((c) => c.dataset.feature === ymd) ?? cards[dayIndex % cards.length];
+    cards.forEach((c) => (c.hidden = c !== pick));
   }
-  .list span { color: var(--muted); font-size: .9rem; }
+  const [, m, d] = ymd.split('-').map(Number);
+  document.getElementById('today-date')!.textContent = `${m}月${d}日の発見`;
+</script>
+
+<style>
+  .date {
+    margin: .25rem 0 .9rem;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: .05em;
+  }
+  .hero {
+    display: block;
+    margin: 0 -1.25rem;
+  }
+  .meta {
+    margin: .9rem 0 0;
+    font-size: .8rem;
+    color: var(--muted);
+    display: flex;
+    gap: .5rem;
+    align-items: center;
+  }
+  h1 { font-size: 1.45rem; margin: .3rem 0 .6rem; }
+  .hook { font-size: 1.05rem; margin: 0 0 1.2rem; }
+  .go {
+    display: block;
+    text-align: center;
+    background: var(--accent);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 700;
+    padding: .85rem;
+    border-radius: 999px;
+  }
+  .more { text-align: center; margin-top: 1.5rem; font-size: .9rem; }
 </style>

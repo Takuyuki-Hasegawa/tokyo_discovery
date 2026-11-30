@@ -1,0 +1,50 @@
+---
+import Thumb from './Thumb.astro';
+import type { Place, Story } from '../lib/content';
+import { url } from '../lib/url';
+
+interface Props {
+  story: Story;
+  places: Map<string, Place>;
+}
+const { story, places } = Astro.props;
+const d = story.data;
+const area = places.get(d.places[0].id)!.data.area;
+---
+
+<a class="card" href={url(`/stories/${story.id}/`)}>
+  <Thumb {story} {places} />
+  <div class="text">
+    <p class="meta">
+      <span>{area}</span>・<span>{d.genres.join('・')}</span>
+      {d.status === 'review' && <span class="badge review">確認中</span>}
+    </p>
+    <strong class="title">{d.title}</strong>
+    <span class="hook">{d.hook}</span>
+  </div>
+</a>
+
+<style>
+  .card {
+    display: block;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .text { padding: .8rem 1rem 1rem; display: grid; gap: .25rem; }
+  .meta {
+    margin: 0;
+    font-size: .78rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: .2rem;
+    flex-wrap: wrap;
+  }
+  .meta .badge { margin-left: .4rem; }
+  .title { font-size: 1.05rem; line-height: 1.5; }
+  .hook { font-size: .88rem; color: var(--muted); line-height: 1.6; }
+</style>

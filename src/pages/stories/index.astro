@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import { getPlaces, getVisibleStories } from '../../lib/content';
+
+const stories = await getVisibleStories();
+const places = await getPlaces();
+---
+
+<Base title="一覧" tab="list">
+  <h1 class="page-title">発見の一覧 <small>{stories.length}件</small></h1>
+  <ul class="grid">
+    {stories.map((story) => (
+      <li><StoryCard {story} {places} /></li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .page-title { font-size: 1.2rem; margin: .5rem 0 1rem; }
+  .page-title small { font-size: .85rem; color: var(--muted); font-weight: 400; margin-left: .3rem; }
+  .grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.1rem; }
+</style>
