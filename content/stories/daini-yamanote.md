@@ -22,6 +22,15 @@ scenes:
         text: 同じ会社の井の頭線（渋谷〜井之頭公園）が開業
       - year: 昭和初期
         text: 不況と戦争で、環状線の計画は立ち消えに
+  - kind: ai
+    src: /images/ai/daini-yamanote-ifs.jpg
+    alt: 4本分の線路が並ぶ切り通しを、井の頭線と環状線の電車がすれ違い、上を人道橋が渡る想像図
+    year: もしも
+    caption: もし第二の山手線ができていたら。空いている半分にも電車が走っていたかもしれません。
+    model: FLUX.1 schnell
+    based_on:
+      - 切り通しが線路4本分の幅で作られていること
+      - 明大前で井の頭線と乗り換えになる計画だったこと
   - kind: aerial
     layer: '1960s'
     place: meidaimae-footbridge
