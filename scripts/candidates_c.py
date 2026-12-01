@@ -21,6 +21,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from collect_sources import fetch, UA, CACHE  # 保存して使い回す仕組みを共有  # noqa: E402
+import geo_local  # noqa: E402  手元の位置の一覧（ダンプから）
 import urllib.request  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -97,16 +98,26 @@ def records():
 
 
 def nearby_commons(lat, lng, name):
-    """近く（150m）の Commons の写真。名前の一部が題名に入っているものだけ"""
+    """近く（150m）の Commons の写真。名前の一部が題名に入っているものだけ。
+    手元にダンプから作った一覧（data/geo/）があればそれを使い、なければ API で1か所ずつ問い合わせる"""
+    keys = [k for k in re.split(r'[\s・（）()跡碑之の]+', name) if len(k) >= 2]
+    ids = geo_local.nearby_ids('commonswiki', lat, lng, 150)
+    if ids is not None:
+        hits = [t for t in geo_local.titles('commonswiki', ids) if t.startswith('File:')]
+        good = [t for t in hits if any(k in t for k in keys)]
+        return good, len(hits)
     d = fetch('https://commons.wikimedia.org/w/api.php?' + urllib.parse.urlencode({
         'action': 'query', 'format': 'json', 'list': 'geosearch', 'gscoord': f'{lat}|{lng}', 'gsradius': 150, 'gslimit': 50, 'gsnamespace': 6}))
-    keys = [k for k in re.split(r'[\s・（）()跡碑之の]+', name) if len(k) >= 2]
     hits = [g['title'] for g in d.get('query', {}).get('geosearch', [])]
     good = [t for t in hits if any(k in t for k in keys)]
     return good, len(hits)
 
 
 def nearby_wiki(lat, lng, name):
+    keys0 = [k for k in re.split(r'[\s・（）()跡碑之の]+', name) if len(k) >= 2]
+    ids = geo_local.nearby_ids('jawiki', lat, lng, 300)
+    if ids is not None:
+        return [t for t in geo_local.titles('jawiki', ids) if any(k in t for k in keys0)]
     d = fetch('https://ja.wikipedia.org/w/api.php?' + urllib.parse.urlencode({
         'action': 'query', 'format': 'json', 'list': 'geosearch', 'gscoord': f'{lat}|{lng}', 'gsradius': 300, 'gslimit': 20}))
     keys = [k for k in re.split(r'[\s・（）()跡碑之の]+', name) if len(k) >= 2]
