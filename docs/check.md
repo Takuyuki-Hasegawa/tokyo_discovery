@@ -32,7 +32,7 @@
 | A5 | 見せたいものが写真の中に入っている（寄せ方・中心の位置） | kayakuko-mae-station、daini-yamanote（2） |
 | A6 | 見出し・導入文・本文で言い切っていることが、「解釈」や「未確認」の主張になっていない。なっていれば「といわれます」「考えられます」にする | shinobazu-tanbo、cat-street（2） |
 | A7 | 年・数字・名前が、見出し・本文・年表・説明文で食い違っていない | （0） |
-| A8 | 出典に書いていないことを足していない（足すなら「未確認」の主張にする） | nihonbashi-sky、sugamo-prison、yumenoshima、tokyo-forum-tocho、ryogoku-kokugikan（5） |
+| A8 | 出典に書いていないことを足していない（足すなら「未確認」の主張にする） | nihonbashi-sky、sugamo-prison、yumenoshima、tokyo-forum-tocho、ryogoku-kokugikan、edo100-mannenbashi、edo100-takanawa、edo100-senzokuike、edo100-nihonbashi、idenosawa、shakujii-jo、noge-otsuka、setagaya-daikan、keiido-genten（14） |
 | A9 | 本文は短い段落で3〜5つ。最初の一文で「えっ」と思わせる | （0） |
 | A10 | 一般的な言葉を使う（作った言い回しをしない） | （0） |
 
