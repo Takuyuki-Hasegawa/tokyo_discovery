@@ -47,6 +47,10 @@ scenes:
 visit_tips:
   - 再開発の街の中に、開業当時の駅舎を復元した「旧新橋停車場」があります。
   - 今の JR 新橋駅とは場所が違います。
+links:
+  - label: 旧新橋停車場（Google マップ）
+    url: https://www.google.com/maps/search/?api=1&query=%E6%97%A7%E6%96%B0%E6%A9%8B%E5%81%9C%E8%BB%8A%E5%A0%B4
+    note: 開業当時の駅舎を復元した建物
 claims:
   - text: 1872年10月14日（旧暦9月12日）、新橋〜横浜間に鉄道が開業した。初代の新橋駅は今の汐留にあった。
     type: fact

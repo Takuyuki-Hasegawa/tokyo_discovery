@@ -49,6 +49,10 @@ scenes:
 visit_tips:
   - 恵比寿駅の東口前の商店会には、ビールの形をした街灯が並んでいます。
   - ガーデンプレイスの中に、工場時代に使われていた設備の一部が展示されています。
+links:
+  - label: YEBISU BREWERY TOKYO（Google マップ）
+    url: https://www.google.com/maps/search/?api=1&query=YEBISU%20BREWERY%20TOKYO
+    note: ガーデンプレイスの中で、またビールが造られている
 claims:
   - text: 何もない原っぱのような土地に醸造所が建てられ、1890年2月25日にヱビスビールが誕生した。
     type: fact

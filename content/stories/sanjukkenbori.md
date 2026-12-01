@@ -28,6 +28,10 @@ scenes:
         text: 江戸城の外堀も順に埋められる
 visit_tips:
   - 晴海通りと昭和通りが交わる「三原橋」の交差点は、三十間堀川に架かっていた橋の名前が残ったものです。
+links:
+  - label: 三原橋の交差点（Google マップ）
+    url: https://www.google.com/maps/search/?api=1&query=%E4%B8%89%E5%8E%9F%E6%A9%8B%20%E4%BA%A4%E5%B7%AE%E7%82%B9
+    note: 川に架かっていた橋の名前が残る
 claims:
   - text: 三十間堀川は京橋川から分かれて南へ流れ、銀座一丁目から八丁目を縦断して汐留川に注いでいた。
     type: fact

@@ -26,29 +26,25 @@ const hasHl = highlights.length > 0;
   <span class="divider" aria-hidden="true"></span>
   <span class="knob" aria-hidden="true">◀ ▶</span>
   <div class="zoom">
-    <button type="button" data-z="in" aria-label="拡大">＋</button>
-    <button type="button" data-z="out" aria-label="縮小" disabled>－</button>
     <button type="button" data-z="reset" hidden>元に戻す</button>
   </div>
   <div class="tip" hidden></div>
   <input type="range" min="0" max="100" value="75" aria-label="昔と今を見比べる" />
 </before-after>
 <p class="hint">
-  まん中のつまみを左右に動かすと、昔と今が切り替わります。＋で拡大（2本指でも）。{hasHl && '線をタップ（マウスを当てる）と名前が出ます。'}
+  まん中のつまみを左右に動かすと、昔と今が切り替わります。マウスのホイール（スマホは2本指）で拡大できます。{hasHl && '線をタップ（マウスを当てる）と名前が出ます。'}
 </p>
 
 <script>
   // つまみ（または写真を横に）動かす → 昔と今の境目が動く。
   // 拡大中は、写真を動かすと見る場所が動く（境目はつまみで動かす）。
-  // 2本指でつまむと拡大・縮小。動かさずに押す（タップ）→ 輪郭の名前を出す。
+  // マウスのホイール・2本指でつまむと拡大・縮小。動かさずに押す（タップ）→ 輪郭の名前を出す。
   const MAX = 4;
   class BeforeAfter extends HTMLElement {
     connectedCallback() {
       const input = this.querySelector('input')!;
       const tip = this.querySelector<HTMLElement>('.tip')!;
       const knob = this.querySelector<HTMLElement>('.knob')!;
-      const btnIn = this.querySelector<HTMLButtonElement>('[data-z=in]')!;
-      const btnOut = this.querySelector<HTMLButtonElement>('[data-z=out]')!;
       const btnReset = this.querySelector<HTMLButtonElement>('[data-z=reset]')!;
       // 写真そのものをブラウザがドラッグしてしまうと操作が止まるので、止める
       this.querySelectorAll('img').forEach((img) => (img.draggable = false));
@@ -75,8 +71,6 @@ const hasHl = highlights.length > 0;
         this.style.setProperty('--tf', `translate(${tx}px, ${ty}px) scale(${s})`);
         this.querySelector<HTMLElement>('.hl-layer')?.style.setProperty('--k', String(1 / s));
         this.classList.toggle('zoomed', s > 1);
-        btnOut.disabled = s <= 1;
-        btnIn.disabled = s >= MAX;
         btnReset.hidden = s <= 1;
       };
       // 画面上の点 (px, py) を動かさずに倍率を変える
@@ -90,12 +84,24 @@ const hasHl = highlights.length > 0;
         s = ns;
         apply();
       };
-      const center = (): [number, number] => {
-        const r = this.getBoundingClientRect();
-        return [r.left + r.width / 2, r.top + r.height / 2];
+      // PC：ホイールを回すと、カーソルの位置を中心に拡大・縮小（トラックパッドのつまむ操作もここに来る）
+      this.addEventListener(
+        'wheel',
+        (e) => {
+          e.preventDefault();
+          const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;
+          zoomAt(s * Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.002)), e.clientX, e.clientY);
+        },
+        { passive: false },
+      );
+      // スマホ：2本指のときは、ブラウザがページごと拡大・移動しないように止めて、こちらで拡大する
+      // （1本指の縦の動きは、ふつうにページを送る）
+      const stopMulti = (e: TouchEvent) => {
+        if (e.touches.length >= 2) e.preventDefault();
       };
-      btnIn.addEventListener('click', () => zoomAt(s * 2, ...center()));
-      btnOut.addEventListener('click', () => zoomAt(s / 2, ...center()));
+      this.addEventListener('touchstart', stopMulti, { passive: false });
+      this.addEventListener('touchmove', stopMulti, { passive: false });
+      this.addEventListener('gesturestart', (e) => e.preventDefault());
       btnReset.addEventListener('click', () => {
         s = 1;
         tx = 0;
@@ -297,7 +303,6 @@ const hasHl = highlights.length > 0;
     cursor: pointer;
   }
   .zoom button[data-z='reset'] { font-size: .8rem; }
-  .zoom button:disabled { opacity: .45; cursor: default; }
   .zoom button[hidden] { display: none; }
   .tag {
     position: absolute;

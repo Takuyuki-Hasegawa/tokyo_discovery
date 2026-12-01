@@ -25,6 +25,10 @@ scenes:
       - year: 2040年度
         text: 地下化の完成を目指す
 visit_tips: []
+links:
+  - label: 日本橋（橋）（Google マップ）
+    url: https://www.google.com/maps/search/?api=1&query=%E6%97%A5%E6%9C%AC%E6%A9%8B%20%E6%A9%8B%20%E4%B8%AD%E5%A4%AE%E5%8C%BA
+    note: 首都高の下にある今の橋
 claims:
   - text: 首都高速道路は、開通から60年以上たった日本橋の上の高架を地下に移すため、2040年度の完成を目指して工事をしている。
     type: fact

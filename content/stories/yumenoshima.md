@@ -34,6 +34,13 @@ scenes:
         text: 夢の島公園が開園
 visit_tips:
   - 公園の中に、夢の島熱帯植物館や第五福竜丸展示館があります。
+links:
+  - label: 第五福竜丸展示館（Google マップ）
+    url: https://www.google.com/maps/search/?api=1&query=%E7%AC%AC%E4%BA%94%E7%A6%8F%E7%AB%9C%E4%B8%B8%E5%B1%95%E7%A4%BA%E9%A4%A8
+    note: 公園の中にある
+  - label: 夢の島熱帯植物館（Google マップ）
+    url: https://www.google.com/maps/search/?api=1&query=%E5%A4%A2%E3%81%AE%E5%B3%B6%E7%86%B1%E5%B8%AF%E6%A4%8D%E7%89%A9%E9%A4%A8
+    note: 公園の中にある
 claims:
   - text: 夢の島は1938年に、水陸両用の空港の予定地「東京湾埋立14号地」として作られたが、戦争で計画は中止になった。
     type: fact

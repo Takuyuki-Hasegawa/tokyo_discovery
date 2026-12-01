@@ -41,6 +41,10 @@ scenes:
 visit_tips:
   - 杉並区の案内板「塩硝蔵地跡」が永福1丁目2番にあります。
   - 和田堀廟所には、樋口一葉、九条武子、古賀政男などのお墓があります。お参りのマナーを守って訪ねてください。
+links:
+  - label: 案内板「塩硝蔵地跡」（Google マップ）
+    url: https://www.google.com/maps/search/?api=1&query=%E5%A1%A9%E7%A1%9D%E8%94%B5%E5%9C%B0%E8%B7%A1
+    note: 杉並区の案内板（永福1丁目）
 claims:
   - text: 宝暦年中（1750年代）、江戸幕府がこの地に「和泉新田御塩硝蔵」を置いた。塩硝蔵は鉄砲の弾薬などをしまう蔵。
     type: fact

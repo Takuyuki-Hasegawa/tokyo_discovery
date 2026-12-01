@@ -13,7 +13,7 @@ scenes:
     after: now
     place: haneda-otorii
     zoom: 16
-    caption: 戦後すぐ（立ち退きのあと）と今。川の右側は、家がなくなり、道の区切りだけが残った町の跡です。＋で拡大すると、道の筋が見えます。今は空港の敷地です。
+    caption: 戦後すぐ（立ち退きのあと）と今。川の右側は、家がなくなり、道の区切りだけが残った町の跡です。拡大すると、道の筋が見えます。今は空港の敷地です。
     point: 戦後すぐ、川の東側は立ち退きで家がなくなり、今は空港の敷地になっている
   - kind: photo
     src: /images/commons/haneda-otorii.jpg
@@ -35,6 +35,13 @@ scenes:
 visit_tips:
   - 大鳥居は今も立っていて、近くまで歩いて行けます。京急の天空橋駅から歩いてすぐ。海老取川に架かる弁天橋のたもとにあります。
   - 移った先の穴守稲荷神社（京急の穴守稲荷駅の近く）にもお参りしてみてください。
+links:
+  - label: 羽田の大鳥居（Google マップ）
+    url: https://www.google.com/maps/search/?api=1&query=%E7%BE%BD%E7%94%B0%20%E5%A4%A7%E9%B3%A5%E5%B1%85%20%E5%A4%A9%E7%A9%BA%E6%A9%8B
+    note: 今も立っている
+  - label: 穴守稲荷神社（Google マップ）
+    url: https://www.google.com/maps/search/?api=1&query=%E7%A9%B4%E5%AE%88%E7%A8%B2%E8%8D%B7%E7%A5%9E%E7%A4%BE
+    note: 神社が移った先
 claims:
   - text: 1945年9月21日、羽田飛行場を軍事基地として広げるため、米軍（GHQ）が氏子地域の1200世帯を含めて穴守稲荷神社の立ち退きを命じた。
     type: fact

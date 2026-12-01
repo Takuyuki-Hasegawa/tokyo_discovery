@@ -43,6 +43,10 @@ scenes:
         text: 完成。サンシャイン60は当時アジアでいちばん高いビル
 visit_tips:
   - となりの東池袋中央公園の一角に、「永久平和のために」と刻まれた碑があります。静かに訪ねてください。
+links:
+  - label: 東池袋中央公園（「永久平和のために」の碑）（Google マップ）
+    url: https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E6%B1%A0%E8%A2%8B%E4%B8%AD%E5%A4%AE%E5%85%AC%E5%9C%92
+    note: 公園の一角に碑がある
 claims:
   - text: 東池袋にあった東京拘置所は、戦後に GHQ に接収されて「巣鴨プリズン」となり、東條英機元首相ら7人の A 級戦犯と BC 級戦犯が処刑された。
     type: fact

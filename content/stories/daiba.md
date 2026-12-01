@@ -45,6 +45,9 @@ links:
   - label: 写真今昔物語 第7話 第三台場（港区）
     url: https://www.city.minato.tokyo.jp/kouhou/kuse/koho/konjaku/konjaku07.html
     note: 昔と今の第三台場の写真
+  - label: 第三台場（台場公園）（Google マップ）
+    url: https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%A0%B4%E5%85%AC%E5%9C%92%20%E7%AC%AC%E4%B8%89%E5%8F%B0%E5%A0%B4
+    note: 砲台の跡が残る。歩いて渡れる
 claims:
   - text: 1853年のペリー来航を受け、江戸幕府は品川沖に台場（砲台）を築き始め、7つに着手した。
     type: fact
