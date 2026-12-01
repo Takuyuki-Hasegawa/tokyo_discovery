@@ -1,0 +1,23 @@
+{
+  "id": "tokyo",
+  "pref": "東京都",
+  "lang": "ja",
+  "wikidata_area": "Q1490",
+  "wikidata_types": [
+    "Q33506",
+    "Q207694",
+    "Q1595639",
+    "Q2087181",
+    "Q17431399",
+    "Q166118",
+    "Q7075"
+  ],
+  "ckan": "https://catalog.data.metro.tokyo.lg.jp",
+  "ckan_queries": [
+    "文化財",
+    "史跡",
+    "古写真",
+    "郷土資料",
+    "旧跡"
+  ]
+}
