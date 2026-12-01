@@ -20,7 +20,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-UA = {'User-Agent': 'tokyo-discovery-research/0.1 (personal project)'}
+from ua import UA  # 名乗り（連絡先は .env から）
 OVERPASS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter']
 
 

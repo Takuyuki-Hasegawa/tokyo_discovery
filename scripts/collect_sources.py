@@ -23,11 +23,13 @@ import urllib.request
 from datetime import date
 from pathlib import Path
 
+import fetchlog
+
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / 'data' / 'cache'
 OUT = ROOT / 'data' / 'sources.csv'
 SEED = ROOT / 'data' / 'sources_seed.csv'
-UA = {'User-Agent': 'tokyo-discovery-research/0.1 (personal project)'}
+from ua import UA  # 名乗り（連絡先は .env から）
 
 COLS = ['id', 'name', 'kind', 'operator', 'pref', 'city', 'url', 'archive_url', 'api', 'has', 'types',
         'license', 'commercial', 'license_url', 'checked', 'used', 'hits', 'origin', 'origin_id', 'lat', 'lng', 'memo']
@@ -35,23 +37,42 @@ COLS = ['id', 'name', 'kind', 'operator', 'pref', 'city', 'url', 'archive_url', 
 MANUAL = ['archive_url', 'api', 'has', 'types', 'license', 'commercial', 'license_url', 'checked', 'used', 'hits', 'memo']
 REFRESH = '--refresh' in sys.argv
 
+# 相手ごとに、問い合わせのあいだを空ける秒数（断られないため。docs/timing.md の「断られないペース」で見直す）
+HOST_GAP = {'commons.wikimedia.org': 2.0, 'ja.wikipedia.org': 1.0, 'en.wikipedia.org': 1.0, 'query.wikidata.org': 60.0}
+_last = {}
+
+
+def pace(url):
+    host = urllib.parse.urlparse(url).hostname
+    gap = HOST_GAP.get(host, 0)
+    wait = _last.get(host, 0) + gap - time.time()
+    if wait > 0:
+        time.sleep(wait)
+    _last[host] = time.time()
+
 
 def fetch(url, data=None):
     """取ったものは保存して使い回す（再現性と、問い合わせを減らすため）"""
     key = hashlib.sha1((url + (data.decode() if data else '')).encode()).hexdigest()[:16]
     f = CACHE / f'{key}.json'
     if f.exists() and not REFRESH:
+        fetchlog.log(url, True, 200, 0, cache=True)
         return json.loads(f.read_text(encoding='utf-8'))
     for i in range(6):
+        pace(url)
+        t0 = time.time()
         try:
             req = urllib.request.Request(url, data=data, headers={**UA, 'Accept': 'application/json'})
             with urllib.request.urlopen(req, timeout=180) as r:
                 d = json.load(r)
+            fetchlog.log(url, True, 200, (time.time() - t0) * 1000)
             CACHE.mkdir(parents=True, exist_ok=True)
             f.write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
             return d
         except Exception as e:
+            ms = (time.time() - t0) * 1000
             if i == 5:
+                fetchlog.log(url, False, getattr(e, 'code', 0) or 0, ms)
                 raise
             print('  やり直し', type(e).__name__, e, file=sys.stderr)
             # 429 は「待って」の合図。Wikidata は混んでいると1分に1回までになる
@@ -59,6 +80,7 @@ def fetch(url, data=None):
             ra = getattr(e, 'headers', None) and e.headers.get('Retry-After')
             if ra and ra.isdigit():
                 wait = int(ra) + 2
+            fetchlog.log(url, False, getattr(e, 'code', 0) or 0, ms, wait_ms=wait * 1000)
             time.sleep(wait)
 
 
