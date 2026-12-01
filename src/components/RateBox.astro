@@ -1,0 +1,97 @@
+---
+// 発見のページの下に置く評価の欄。◎○△× を押すだけで送れる。備考は書きたい人だけ
+import { MARKS } from '../lib/rating';
+
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<rate-box data-id={id}>
+  <p class="q">この発見はどうでしたか？（試してもらうための評価です）</p>
+  <div class="marks">
+    {MARKS.map((m) => (
+      <button type="button" data-mark={m.mark} aria-pressed="false" title={m.label}>
+        <span class="m">{m.mark}</span>
+        <span class="l">{m.label}</span>
+      </button>
+    ))}
+  </div>
+  <p class="done" hidden>送りました。押し直すと、新しいほうで数えます。</p>
+  <div class="note" hidden>
+    <input type="text" placeholder="備考（任意）" maxlength="300" aria-label="備考（任意）" />
+    <button type="button" class="send">備考を送る</button>
+  </div>
+</rate-box>
+
+<script>
+  import { getRatings, sendRating } from '../lib/rating';
+
+  class RateBox extends HTMLElement {
+    connectedCallback() {
+      const id = this.dataset.id!;
+      const buttons = [...this.querySelectorAll<HTMLButtonElement>('.marks button')];
+      const done = this.querySelector<HTMLElement>('.done')!;
+      const note = this.querySelector<HTMLElement>('.note')!;
+      const input = note.querySelector('input')!;
+      const draw = () => {
+        const cur = getRatings()[id];
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.mark === cur)));
+        note.hidden = !cur;
+      };
+      buttons.forEach((b) =>
+        b.addEventListener('click', async () => {
+          await sendRating(id, b.dataset.mark!);
+          done.textContent = '送りました。押し直すと、新しいほうで数えます。';
+          done.hidden = false;
+          draw();
+        }),
+      );
+      note.querySelector('.send')!.addEventListener('click', async () => {
+        const cur = getRatings()[id];
+        if (!cur || !input.value.trim()) return;
+        await sendRating(id, cur, input.value.trim());
+        input.value = '';
+        done.textContent = '備考も送りました。ありがとうございます。';
+        done.hidden = false;
+      });
+      window.addEventListener('ratings-change', draw);
+      draw();
+    }
+  }
+  customElements.define('rate-box', RateBox);
+</script>
+
+<style>
+  rate-box {
+    display: block;
+    margin: 1.5rem 0 .5rem;
+    padding: .9rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+  }
+  .q { margin: 0 0 .6rem; font-size: .85rem; font-weight: 700; }
+  .marks { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; }
+  .marks button {
+    display: grid;
+    gap: .15rem;
+    justify-items: center;
+    padding: .5rem .25rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+  }
+  .marks button[aria-pressed='true'] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+  .m { font-size: 1.4rem; line-height: 1; }
+  .l { font-size: .66rem; color: var(--muted); line-height: 1.3; text-align: center; }
+  .done { margin: .6rem 0 0; font-size: .8rem; color: var(--muted); }
+  .done[hidden], .note[hidden] { display: none; }
+  .note { display: flex; gap: .4rem; margin-top: .5rem; }
+  .note input { flex: 1; min-width: 0; padding: .4rem .6rem; border: 1px solid var(--line); border-radius: 8px; font: inherit; font-size: .85rem; background: transparent; color: var(--text); }
+  .note .send { padding: .4rem .8rem; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--text); font: inherit; font-size: .8rem; cursor: pointer; }
+</style>

@@ -1,6 +1,7 @@
 ---
 import Thumb from './Thumb.astro';
 import FavButton from './FavButton.astro';
+import RateMark from './RateMark.astro';
 import type { Place, Story } from '../lib/content';
 import { url } from '../lib/url';
 
@@ -26,11 +27,13 @@ const area = places.get(d.places[0].id)!.data.area;
   </div>
 </a>
 <div class="fav"><FavButton id={story.id} compact /></div>
+<div class="rate"><RateMark id={story.id} /></div>
 </div>
 
 <style>
   .wrap { position: relative; }
   .fav { position: absolute; top: .6rem; right: .6rem; z-index: 1; }
+  .rate { position: absolute; top: .6rem; left: .6rem; z-index: 1; pointer-events: none; }
   .card {
     display: block;
     background: var(--card);

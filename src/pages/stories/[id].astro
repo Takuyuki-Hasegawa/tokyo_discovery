@@ -4,6 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PlaceMap from '../../components/PlaceMap.astro';
 import Scene from '../../components/Scene.astro';
 import FavButton from '../../components/FavButton.astro';
+import RateBox from '../../components/RateBox.astro';
 import { CLAIM_TYPES } from '../../content.config';
 import { getPlaces, getVisibleStories, type Story } from '../../lib/content';
 import { formatDate, url } from '../../lib/url';
@@ -52,6 +53,8 @@ const sourceTitle = (id: string) => d.sources.find((s) => s.id === id)?.title ??
         この発見はまだ確認中です。現地や資料での確認が済んでいない内容を含みます。
       </p>
     )}
+
+    <RateBox id={story.id} />
 
     <section>
       <h2>場所</h2>

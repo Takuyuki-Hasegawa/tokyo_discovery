@@ -1,0 +1,43 @@
+---
+// 一覧のカードの隅に、自分がつけた評価（◎○△×）を小さく出す。まだなら何も出さない
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<rate-mark data-id={id} hidden></rate-mark>
+
+<script>
+  import { getRatings } from '../lib/rating';
+
+  class RateMark extends HTMLElement {
+    connectedCallback() {
+      const draw = () => {
+        const m = getRatings()[this.dataset.id!];
+        this.textContent = m ?? '';
+        this.hidden = !m;
+        this.title = m ? `あなたの評価：${m}` : '';
+      };
+      window.addEventListener('ratings-change', draw);
+      draw();
+    }
+  }
+  customElements.define('rate-mark', RateMark);
+</script>
+
+<style>
+  rate-mark {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    font-size: 1rem;
+    font-weight: 700;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+  }
+  rate-mark[hidden] { display: none; }
+</style>
