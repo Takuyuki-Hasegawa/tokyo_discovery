@@ -116,6 +116,10 @@ def from_ckan(cfg):
             d = fetch(base + '/api/3/action/package_search?' + urllib.parse.urlencode({'q': word, 'rows': 100, 'start': start}))
             res = d['result']['results']
             for p in res:
+                # CKAN の検索はあいまいで、関係ないもの（統計など）まで返す。題名かタグに検索語があるものだけ残す
+                tags = ' '.join(t.get('name', '') for t in p.get('tags', []))
+                if word not in p.get('title', '') + ' ' + tags:
+                    continue
                 lic = p.get('license_title') or p.get('license_id') or ''
                 rows[p['id']] = {
                     'id': f"ckan-{p['name']}"[:80], 'name': p['title'], 'kind': 'オープンデータ',
@@ -139,8 +143,17 @@ def main():
         with OUT.open(encoding='utf-8-sig', newline='') as f:
             old = {r['id']: r for r in csv.DictReader(f)}
     rows = []
-    print('Wikidata …', file=sys.stderr)
-    rows += from_wikidata(cfg)
+    # Wikidata は混んでいると長く待たされる。--skip-wikidata か、取れなかったときは、前に取った行を残して先へ進む
+    if '--skip-wikidata' in sys.argv:
+        print('Wikidata は飛ばす（前に取った行は残す）', file=sys.stderr)
+        rows += [r for r in old.values() if r.get('origin') == 'wikidata']
+    else:
+        print('Wikidata …', file=sys.stderr)
+        try:
+            rows += from_wikidata(cfg)
+        except Exception as e:
+            print(f'  Wikidata が取れなかった（{type(e).__name__}）。前に取った行を残す', file=sys.stderr)
+            rows += [r for r in old.values() if r.get('origin') == 'wikidata']
     print('CKAN …', file=sys.stderr)
     rows += from_ckan(cfg)
     if SEED.exists():

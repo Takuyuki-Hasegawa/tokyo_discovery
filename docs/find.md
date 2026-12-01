@@ -25,7 +25,7 @@ flowchart LR
 | ファイル | 中身 |
 |---|---|
 | `regions/<地域>.json` | 地域の設定。Wikidata の地域の番号（東京都は Q1490）、施設の種類、CKAN のアドレスと検索語 |
-| `scripts/collect_sources.py` | 一覧を作る。`python scripts/collect_sources.py regions/tokyo.json`。もう一度流しても、手で埋めた列（利用条件・確かめた日・使った回数など）は消えない |
+| `scripts/collect_sources.py` | 一覧を作る。`python scripts/collect_sources.py regions/tokyo.json`。もう一度流しても、手で埋めた列（利用条件・確かめた日・使った回数など）は消えない。Wikidata が混んでいるときは `--skip-wikidata`（取れなかったときも、前に取った行を残して先へ進む）。CKAN の検索はあいまいなので、題名かタグに検索語があるものだけ残す |
 | `data/sources.csv` | 出典の元の一覧。1行に1つ（施設・データベース・オープンデータ） |
 | `data/sources_seed.csv` | 国や世界のデータベース。手で足す |
 
