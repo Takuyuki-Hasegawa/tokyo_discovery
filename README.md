@@ -9,7 +9,7 @@
 
 ## コンテンツ
 
-書き方は [docs/content.md](docs/content.md)。全データは [all.json](https://takuyuki-hasegawa.github.io/tokyo_discovery/all.json) で取れます。
+書き方は [docs/content.md](docs/content.md)、探し方は [docs/find.md](docs/find.md)。全データは [all.json](https://takuyuki-hasegawa.github.io/tokyo_discovery/all.json) で取れます。
 
 ## 開発
 
